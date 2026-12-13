@@ -281,26 +281,26 @@
     </div>
   </section>
 
-  <!-- ==================== PHD UPDATES & TALKS ==================== -->
-  <section id="research" class="py-20 sm:py-24 border-b border-blush-border/80">
+<!-- ==================== PHD UPDATES & TALKS ==================== -->
+  <section id="research" class="py-20 sm:py-24 border-b border-solar-border/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-9">
         <div>
-          <h2 class="font-display section-sculpted text-3xl sm:text-5xl font-bold text-blush-plum tracking-tight">PhD Updates &amp; Talks</h2>
-          <p class="text-sm sm:text-base text-blush-muted mt-2 max-w-xl">
-            Conferences, workshops, oral talks, and poster presentations from my PhD research.
+          <h2 class="font-display section-sculpted text-3xl sm:text-5xl font-bold text-solar-plum tracking-tight">PhD Updates &amp; Talks</h2>
+          <p class="text-sm sm:text-base text-solar-muted mt-2 max-w-2xl">
+            Conferences, workshops, oral talks, and poster presentations. Any Oral Talk or Poster added automatically appears in both its own tab and the Conferences &amp; Workshops listing.
           </p>
         </div>
-        <button onclick="openManager('conference')"
-          class="self-start md:self-auto inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-full bg-blush-chip text-blush-rose hover:bg-blush-rose hover:text-white transition-colors">
+        <button onclick="openAddPhdModal()"
+          class="self-start md:self-auto inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-full bg-solar-chip text-solar-magenta hover:bg-solar-magenta hover:text-white transition-colors">
           <span>+ Add PhD Update</span>
         </button>
       </div>
 
-      <!-- Filter Tabs: Strictly All, Conferences & Workshops, Oral Talks, Posters -->
+      <!-- Strictly 4 Filter Tabs -->
       <div id="research-filters" class="flex flex-wrap items-center gap-2 mb-8"></div>
 
-      <!-- Dynamic Bento Grid / Linked Compact List -->
+      <!-- Dynamic Cards Grid -->
       <div id="research-content"></div>
     </div>
   </section>
