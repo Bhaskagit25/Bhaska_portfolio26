@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Portfolio — Solar Physics, NUMOS Lab, IIT Kanpur</title>
+
+  <!-- Google Fonts: Fraunces (Sculpted Editorial Serif), Outfit (Clean UI/Body), JetBrains Mono (Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@0,9..144,30..100,600..900;1,9..144,30..100,600..800&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: {
+              bg: '#FFF7FA',
+              soft: '#FFEBF2',
+              chip: '#FCE4EC',
+              border: '#F7CADB',
+              rose: '#D81B60',
+              pink: '#EC4899',
+              petal: '#F472B6',
+              plum: '#22101B',
+              plumLight: '#311727',
+              muted: '#6B4C5E'
+            }
+          },
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Outfit"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          boxShadow: {
+            rose: '0 12px 34px -8px rgba(216, 27, 96, 0.24)',
+            roseLg: '0 22px 48px -12px rgba(216, 27, 96, 0.28)',
+            plum: '0 24px 60px -15px rgba(34, 16, 27, 0.45)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFF7FA;
+      color: #22101B;
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: #D81B60;
+      color: #FFFFFF;
+    }
+
+    /* Sculpted Fraunces editorial display styling */
+    .hero-sculpted {
+      font-variation-settings: "opsz" 144, "SOFT" 45;
+      text-shadow: 0 2px 24px rgba(216, 27, 96, 0.12);
+    }
+
+    .section-sculpted {
+      font-variation-settings: "opsz" 72, "SOFT" 35;
+    }
+
+    .text-pink-gradient {
+      background: linear-gradient(118deg, #AD1457 0%, #D81B60 45%, #EC4899 78%, #F472B6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Gradient border for featured Bento card */
+    .bento-featured-border {
+      background: linear-gradient(135deg, #D81B60 0%, #EC4899 55%, #F472B6 100%);
+      padding: 1.5px;
+    }
+
+    /* Glassmorphic surfaces */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Highlight ring when jumping from Conferences & Workshops to Oral Talks / Posters */
+    @keyframes highlightRing {
+      0% { box-shadow: 0 0 0 0 rgba(216, 27, 96, 0.55); }
+      70% { box-shadow: 0 0 0 12px rgba(216, 27, 96, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(216, 27, 96, 0); }
+    }
+    .card-highlight {
+      animation: highlightRing 1.4s ease-out 2;
+      border-color: #D81B60 !important;
+    }
+
+    /* Masonry layout for Photography */
+    .photo-masonry {
+      column-count: 1;
+      column-gap: 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .photo-masonry { column-count: 2; }
+    }
+    @media (min-width: 1024px) {
+      .photo-masonry { column-count: 3; }
+    }
+    .photo-item {
+      break-inside: avoid;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FFF7FA; }
+    ::-webkit-scrollbar-thumb { background: #F4A8C3; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D81B60; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ==================== STICKY GLASSMORPHIC NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 glass-card border-b border-blush-border/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand / Monogram -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blush-rose via-blush-pink to-blush-petal text-white flex items-center justify-center font-display font-extrabold text-base shadow-rose group-hover:scale-105 transition-transform">
+            <span id="nav-monogram">YN</span>
+          </div>
+          <div class="leading-tight">
+            <span id="nav-name" class="block font-display text-lg font-bold tracking-tight text-blush-plum">Your Name</span>
+            <span class="block text-[11px] text-blush-muted font-medium">NUMOS Lab · SPASE, IIT Kanpur</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-blush-muted">
+          <a href="#research" class="hover:text-blush-rose transition-colors">Research</a>
+          <a href="#github" class="hover:text-blush-rose transition-colors">Projects</a>
+          <a href="#photography" class="hover:text-blush-rose transition-colors">Photography</a>
+          <a href="#design" class="hover:text-blush-rose transition-colors">Design</a>
+          <a href="#videos" class="hover:text-blush-rose transition-colors">Video</a>
+          <a href="#contact" class="hover:text-blush-rose transition-colors">Contact</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2">
+          <button id="toggle-edit-btn" onclick="toggleEditMode()" title="Toggle Edit Mode"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-blush-border bg-white/90 text-blush-muted hover:border-blush-rose hover:text-blush-rose transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            <span id="edit-mode-label">Edit</span>
+          </button>
+
+          <button onclick="openManager('backup')" title="Backup & Restore"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-blush-border bg-white/90 text-blush-muted hover:border-blush-rose hover:text-blush-rose transition-all">
+            <span>Backup</span>
+          </button>
+
+          <button onclick="openManager('conference')"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-blush-rose to-blush-pink text-white shadow-rose hover:opacity-95 hover:scale-[1.02] transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>Add Content</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl border border-blush-border bg-white text-blush-plum hover:bg-blush-chip transition-colors" aria-label="Toggle Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-blush-border px-4 pt-2 pb-4 space-y-1.5">
+      <a href="#research" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium text-blush-plum hover:bg-blush-chip">PhD Updates &amp; Talks</a>
+      <a href="#github" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium text-blush-plum hover:bg-blush-chip">GitHub &amp; Projects</a>
+      <a href="#photography" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium text-blush-plum hover:bg-blush-chip">Photography</a>
+      <a href="#design" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium text-blush-plum hover:bg-blush-chip">Vector &amp; Graphic Design</a>
+      <a href="#videos" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium text-blush-plum hover:bg-blush-chip">Video Editing</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium text-blush-plum hover:bg-blush-chip">Contact</a>
+      <div class="pt-2 flex gap-2">
+        <button onclick="toggleEditMode(); toggleMobileMenu();" class="flex-1 px-3 py-2 rounded-xl text-xs font-semibold bg-blush-chip text-blush-rose">Toggle Edit</button>
+        <button onclick="openManager('backup'); toggleMobileMenu();" class="flex-1 px-3 py-2 rounded-xl text-xs font-semibold border border-blush-border text-blush-plum">Backup / Profile</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION (2-COLUMN WITH LUMINOUS PINK SOLAR FLOWER) ==================== -->
+  <section id="home" class="relative overflow-hidden border-b border-blush-border bg-gradient-to-br from-[#FFF7FA] via-[#FFF0F6] to-[#FFE4EE]">
+    <!-- Subtle ambient decorative gradients -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blush-petal/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 right-10 w-80 h-80 rounded-full bg-blush-pink/15 blur-3xl"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 sm:pt-16 sm:pb-20">
+      <!-- 2-Column Responsive Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+        <!-- Left Column: Title, Bio, CTAs & Socials -->
+        <div class="lg:col-span-6 xl:col-span-6 order-1">
+          <!-- Sculpted Fraunces Hero Title (No white pill bar above it) -->
+          <h1 id="hero-title" class="font-display hero-sculpted text-5xl sm:text-6xl lg:text-[64px] font-black tracking-tight text-blush-plum leading-[1.05] mb-3">
+            Hi, I’m <span id="hero-name-accent" class="text-pink-gradient italic font-extrabold">Your Name</span>.
+          </h1>
+          <p class="font-display italic text-lg sm:text-2xl text-blush-rose/90 font-semibold mb-5">
+            Solar Physics Researcher &amp; Visual Creator
+          </p>
+
+          <!-- Clear, Jargon-Free Bio -->
+          <p id="hero-bio" class="text-base sm:text-lg text-blush-plum/80 leading-relaxed mb-8 max-w-xl font-normal">
+            PhD Research Scholar at the NUMOS Lab, Dept. of SPASE, IIT Kanpur, studying solar flares with multiwavelength data and working on FPGA programming for antenna backend development. Outside research, I enjoy photography, vector illustration, graphic design, and beginner video editing.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 mb-7">
+            <a href="#research" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-blush-rose via-blush-pink to-blush-petal text-white text-sm font-semibold shadow-rose hover:shadow-roseLg hover:-translate-y-0.5 transition-all">
+              <span>Explore Research</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="#photography" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/95 border border-blush-rose/25 text-blush-plum text-sm font-semibold hover:border-blush-rose hover:text-blush-rose hover:-translate-y-0.5 transition-all">
+              <span>View Creative Work</span>
+            </a>
+          </div>
+
+          <!-- Direct Academic & Social Links -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a id="link-linkedin" href="https://linkedin.com" target="_blank" rel="noopener"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 border border-blush-border text-xs font-semibold text-blush-plum hover:border-blush-rose hover:text-blush-rose transition-all">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a id="link-github" href="https://github.com" target="_blank" rel="noopener"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 border border-blush-border text-xs font-semibold text-blush-plum hover:border-blush-rose hover:text-blush-rose transition-all">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a id="link-scholar" href="https://scholar.google.com" target="_blank" rel="noopener"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 border border-blush-border text-xs font-semibold text-blush-plum hover:border-blush-rose hover:text-blush-rose transition-all">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+              <span>Google Scholar</span>
+            </a>
+            <a id="link-email-hero" href="mailto:yourname@iitk.ac.in"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 border border-blush-border text-xs font-semibold text-blush-plum hover:border-blush-rose hover:text-blush-rose transition-all">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Dedicated Luminous Pink Solar Flower Canvas Container -->
+        <div class="lg:col-span-6 xl:col-span-6 order-2">
+          <div id="solarFlowerContainer" class="min-h-[380px] sm:min-h-[460px] lg:min-h-[500px] w-full flex items-center justify-center relative">
+            <canvas id="solarFlowerCanvas" class="w-full h-full block cursor-pointer" aria-label="Interactive luminous pink solar flower with coronal magnetic loops and solar wind particles"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Glassmorphic Quick-Stats Strip (Dynamic Counts Only) -->
+      <div class="mt-8 sm:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <a href="#research" class="glass-card rounded-2xl border border-white/90 p-4 shadow-sm hover:border-blush-rose/45 transition-colors">
+          <span id="stat-research" class="font-display text-2xl sm:text-3xl font-extrabold text-pink-gradient block leading-none mb-1">0</span>
+          <span class="text-xs font-medium text-blush-muted">Conferences &amp; Talks</span>
+        </a>
+        <a href="#github" class="glass-card rounded-2xl border border-white/90 p-4 shadow-sm hover:border-blush-rose/45 transition-colors">
+          <span id="stat-projects" class="font-display text-2xl sm:text-3xl font-extrabold text-pink-gradient block leading-none mb-1">0</span>
+          <span class="text-xs font-medium text-blush-muted">GitHub Projects</span>
+        </a>
+        <a href="#photography" class="glass-card rounded-2xl border border-white/90 p-4 shadow-sm hover:border-blush-rose/45 transition-colors">
+          <span id="stat-photos" class="font-display text-2xl sm:text-3xl font-extrabold text-pink-gradient block leading-none mb-1">0</span>
+          <span class="text-xs font-medium text-blush-muted">Photographs</span>
+        </a>
+        <a href="#design" class="glass-card rounded-2xl border border-white/90 p-4 shadow-sm hover:border-blush-rose/45 transition-colors">
+          <span id="stat-creative" class="font-display text-2xl sm:text-3xl font-extrabold text-pink-gradient block leading-none mb-1">0</span>
+          <span class="text-xs font-medium text-blush-muted">Designs &amp; Videos</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PHD UPDATES & TALKS ==================== -->
+  <section id="research" class="py-20 sm:py-24 border-b border-blush-border/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-9">
+        <div>
+          <h2 class="font-display section-sculpted text-3xl sm:text-5xl font-bold text-blush-plum tracking-tight">PhD Updates &amp; Talks</h2>
+          <p class="text-sm sm:text-base text-blush-muted mt-2 max-w-xl">
+            Conferences, workshops, oral talks, and poster presentations from my PhD research.
+          </p>
+        </div>
+        <button onclick="openManager('conference')"
+          class="self-start md:self-auto inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-full bg-blush-chip text-blush-rose hover:bg-blush-rose hover:text-white transition-colors">
+          <span>+ Add PhD Update</span>
+        </button>
+      </div>
+
+      <!-- Filter Tabs: Strictly All, Conferences & Workshops, Oral Talks, Posters -->
+      <div id="research-filters" class="flex flex-wrap items-center gap-2 mb-8"></div>
+
+      <!-- Dynamic Bento Grid / Linked Compact List -->
+      <div id="research-content"></div>
+    </div>
+  </section>
+
+  <!-- ==================== GITHUB & RESEARCH PROJECTS ==================== -->
+  <section id="github" class="py-20 sm:py-24 border-b border-blush-border/80 bg-gradient-to-b from-blush-bg to-[#FFEFF5]/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <h2 class="font-display section-sculpted text-3xl sm:text-5xl font-bold text-blush-plum tracking-tight">GitHub &amp; Research Projects</h2>
+          <p class="text-sm sm:text-base text-blush-muted mt-2 max-w-xl">
+            Select a repository to inspect its code, project graphs, demo videos, and clone command.
+          </p>
+        </div>
+        <button onclick="openManager('project')"
+          class="self-start md:self-auto inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-full bg-blush-plum text-white hover:bg-blush-rose transition-colors">
+          <span>+ Add GitHub Project</span>
+        </button>
+      </div>
+
+      <!-- Dark-Plum Side-by-Side Spotlight Banner -->
+      <div id="repo-spotlight" class="rounded-3xl bg-blush-plum text-white shadow-plum border border-blush-pink/20 overflow-hidden mb-6"></div>
+
+      <!-- Horizontal Interactive Selector Strip -->
+      <div id="repo-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PHOTOGRAPHY GALLERY ==================== -->
+  <section id="photography" class="py-20 sm:py-24 border-b border-blush-border/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-9">
+        <div>
+          <h2 class="font-display section-sculpted text-3xl sm:text-5xl font-bold text-blush-plum tracking-tight">Photography</h2>
+          <p class="text-sm sm:text-base text-blush-muted mt-2 max-w-xl">
+            Wildlife encounters, architectural geometry, night skies, and everyday moments. Click any frame to view full-screen.
+          </p>
+        </div>
+        <button onclick="openManager('photo')"
+          class="self-start md:self-auto text-xs font-semibold px-4 py-2.5 rounded-full bg-blush-chip text-blush-rose hover:bg-blush-rose hover:text-white transition-colors">
+          + Upload Photo
+        </button>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="photo-filters" class="flex flex-wrap items-center gap-2 mb-10"></div>
+
+      <!-- Masonry Gallery -->
+      <div id="photo-gallery" class="photo-masonry"></div>
+    </div>
+  </section>
+
+  <!-- ==================== VECTOR ILLUSTRATION & GRAPHIC DESIGN ==================== -->
+  <section id="design" class="py-20 sm:py-24 border-b border-blush-border/80 bg-white/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <h2 class="font-display section-sculpted text-3xl sm:text-5xl font-bold text-blush-plum tracking-tight">Vector &amp; Graphic Design</h2>
+          <p class="text-sm sm:text-base text-blush-muted mt-2 max-w-xl">
+            Bespoke vector illustrations, scientific posters, geometric emblems, and editorial layouts.
+          </p>
+        </div>
+        <button onclick="openManager('design')"
+          class="self-start md:self-auto text-xs font-semibold px-4 py-2.5 rounded-full bg-blush-chip text-blush-rose hover:bg-blush-rose hover:text-white transition-colors">
+          + Add Design Work
+        </button>
+      </div>
+
+      <div id="design-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIDEO EDITING SHOWCASE ==================== -->
+  <section id="videos" class="py-20 sm:py-24 border-b border-blush-border/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <h2 class="font-display section-sculpted text-3xl sm:text-5xl font-bold text-blush-plum tracking-tight">Video Editing</h2>
+          <p class="text-sm sm:text-base text-blush-muted mt-2 max-w-xl">
+            Short-form reels, science outreach explainers, and rhythmic B-roll edits.
+          </p>
+        </div>
+        <button onclick="openManager('video')"
+          class="self-start md:self-auto text-xs font-semibold px-4 py-2.5 rounded-full bg-blush-chip text-blush-rose hover:bg-blush-rose hover:text-white transition-colors">
+          + Add Video
+        </button>
+      </div>
+
+      <div id="video-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER & CONTACT ==================== -->
+  <footer id="contact" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-gradient-to-br from-[#FFF4F8] via-[#FFE8F0] to-[#FFDCE8] border border-blush-border p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div class="max-w-xl">
+          <h2 class="font-display section-sculpted text-3xl sm:text-4xl font-bold text-blush-plum mb-3">Let’s Connect &amp; Collaborate</h2>
+          <p class="text-sm sm:text-base text-blush-plum/75 leading-relaxed">
+            Open to research collaborations in solar physics and FPGA instrumentation, data &amp; engineering roles, or creative design and photography projects.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+          <button onclick="copyEmail()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-blush-rose to-blush-pink text-white text-sm font-semibold shadow-rose hover:opacity-95 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span id="contact-email-display">yourname@iitk.ac.in</span>
+          </button>
+          <button onclick="openManager('profile')" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white border border-blush-border text-blush-plum text-sm font-semibold hover:border-blush-rose hover:text-blush-rose transition-all">
+            <span>Edit Profile</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-8 border-t border-blush-border/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blush-muted">
+        <p>© <span id="footer-year"></span> <span id="footer-name">Your Name</span> · NUMOS Lab, Dept. of SPASE, IIT Kanpur</p>
+        <div class="flex items-center gap-5">
+          <button onclick="openManager('backup')" class="hover:text-blush-rose transition-colors underline underline-offset-4">Backup / Export JSON</button>
+          <a href="#home" class="hover:text-blush-rose transition-colors">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== RESEARCH DETAIL MODAL ==================== -->
+  <div id="research-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-blush-plum/75 backdrop-blur-sm p-4" onclick="closeResearchModal()">
+    <div class="relative w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-blush-border p-6 sm:p-8" onclick="event.stopPropagation()">
+      <button onclick="closeResearchModal()" aria-label="Close modal"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-blush-bg text-blush-plum hover:bg-blush-rose hover:text-white border border-blush-border flex items-center justify-center transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="research-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== QUICK REPO MEDIA EDITOR MODAL ==================== -->
+  <div id="repo-media-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-blush-plum/75 backdrop-blur-sm p-4" onclick="closeRepoMediaModal()">
+    <div class="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-blush-border p-6 sm:p-7" onclick="event.stopPropagation()">
+      <button onclick="closeRepoMediaModal()" aria-label="Close modal"
+        class="absolute top-5 right-5 w-8 h-8 rounded-full bg-blush-bg text-blush-plum hover:bg-blush-rose hover:text-white border border-blush-border flex items-center justify-center transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <h3 class="font-display text-xl font-bold text-blush-plum mb-1">Upload Graph / Add Video</h3>
+      <p id="repo-media-subtitle" class="text-xs text-blush-muted mb-5">Attach your own plot, hardware photo, or demo video.</p>
+
+      <form id="repo-media-form" class="space-y-4" onsubmit="handleUpdateRepoMedia(event)">
+        <input type="hidden" id="rm-repo-id" />
+        <div>
+          <label class="block text-xs font-semibold text-blush-plum mb-1">Media Type</label>
+          <select id="rm-type" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm bg-white focus:outline-none focus:border-blush-rose">
+            <option value="image">Image / Graph (Upload or URL)</option>
+            <option value="video">Video (YouTube / Vimeo / MP4 / Upload)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-blush-plum mb-1">Upload File (PNG, JPG, SVG, or MP4)</label>
+          <input type="file" id="rm-file" accept="image/*,video/mp4,video/webm" class="w-full text-xs text-blush-muted file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blush-chip file:text-blush-rose hover:file:bg-blush-rose hover:file:text-white" />
+        </div>
+
+        <div class="text-center text-[11px] font-mono text-blush-muted">— OR PASTE URL —</div>
+
+        <div>
+          <label class="block text-xs font-semibold text-blush-plum mb-1">Image or Video URL</label>
+          <input type="url" id="rm-url" placeholder="https://youtube.com/watch?v=... or https://.../plot.png" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-blush-plum mb-1">Caption</label>
+          <input type="text" id="rm-caption" placeholder="e.g., X-ray & EUV flare lightcurve (SDO/AIA)" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-blush-rose to-blush-pink text-white text-sm font-semibold shadow-rose hover:opacity-95 transition-all">
+          Update Project Media
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX / MEDIA PREVIEW MODAL ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-blush-plum/85 backdrop-blur-md p-4" onclick="closeLightbox()">
+    <div class="relative w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-blush-border" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" aria-label="Close modal"
+        class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/95 text-blush-plum hover:bg-blush-rose hover:text-white border border-blush-border flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <button id="lb-prev" onclick="navigatePhoto(-1)" aria-label="Previous photo"
+        class="hidden absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/90 text-blush-plum hover:bg-blush-rose hover:text-white shadow flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <button id="lb-next" onclick="navigatePhoto(1)" aria-label="Next photo"
+        class="hidden absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/90 text-blush-plum hover:bg-blush-rose hover:text-white shadow flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <div id="lightbox-media" class="bg-blush-bg flex items-center justify-center max-h-[70vh] overflow-hidden"></div>
+      <div class="p-6 bg-white border-t border-blush-border">
+        <span id="lightbox-tag" class="inline-block font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blush-chip text-blush-rose font-semibold mb-1.5"></span>
+        <h3 id="lightbox-title" class="font-display text-xl sm:text-2xl font-bold text-blush-plum"></h3>
+        <p id="lightbox-desc" class="text-sm text-blush-muted mt-1"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PORTFOLIO MANAGER SLIDE-OVER MODAL ==================== -->
+  <div id="manager-modal" class="fixed inset-0 z-50 hidden justify-end bg-blush-plum/50 backdrop-blur-xs" onclick="closeManager()">
+    <div class="w-full max-w-lg bg-white h-full overflow-y-auto shadow-2xl border-l border-blush-border flex flex-col" onclick="event.stopPropagation()">
+      <!-- Header -->
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur px-6 py-5 border-b border-blush-border flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-xl font-bold text-blush-plum">Portfolio Manager</h3>
+          <p class="text-xs text-blush-muted">Add updates, repos, photos, designs, or back up your site.</p>
+        </div>
+        <button onclick="closeManager()" class="w-9 h-9 rounded-full border border-blush-border flex items-center justify-center text-blush-muted hover:text-blush-rose hover:border-blush-rose transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="px-6 pt-4 pb-3 flex flex-wrap gap-1.5 border-b border-blush-border/70 bg-blush-bg/70">
+        <button data-tab="conference" onclick="switchManagerTab('conference')" class="mgr-tab px-3 py-1.5 rounded-full text-xs font-semibold transition-colors">PhD Update</button>
+        <button data-tab="project" onclick="switchManagerTab('project')" class="mgr-tab px-3 py-1.5 rounded-full text-xs font-semibold transition-colors">GitHub Project</button>
+        <button data-tab="photo" onclick="switchManagerTab('photo')" class="mgr-tab px-3 py-1.5 rounded-full text-xs font-semibold transition-colors">Photo</button>
+        <button data-tab="design" onclick="switchManagerTab('design')" class="mgr-tab px-3 py-1.5 rounded-full text-xs font-semibold transition-colors">Design</button>
+        <button data-tab="video" onclick="switchManagerTab('video')" class="mgr-tab px-3 py-1.5 rounded-full text-xs font-semibold transition-colors">Video</button>
+        <button data-tab="profile" onclick="switchManagerTab('profile')" class="mgr-tab px-3 py-1.5 rounded-full text-xs font-semibold transition-colors">Profile</button>
+        <button data-tab="backup" onclick="switchManagerTab('backup')" class="mgr-tab px-3 py-1.5 rounded-full text-xs font-semibold transition-colors">Backup</button>
+      </div>
+
+      <!-- Form Body -->
+      <div class="p-6 flex-1">
+        <!-- 1. Add PhD Update -->
+        <form id="form-conference" class="mgr-form space-y-3.5 hidden" onsubmit="handleAddConference(event)">
+          <div class="rounded-2xl bg-blush-bg border border-blush-border p-3 text-xs text-blush-muted">
+            <strong class="text-blush-plum">Auto-linking:</strong> Any <em>Oral Talk</em> or <em>Poster</em> you add automatically appears as a compact summary inside <strong>Conferences &amp; Workshops</strong>, while its full details stay inside its own tab.
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-blush-plum mb-1">Type</label>
+              <select name="type" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm bg-white focus:outline-none focus:border-blush-rose">
+                <option value="conference">Conferences &amp; Workshops</option>
+                <option value="oral">Oral Talks</option>
+                <option value="poster">Posters</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-blush-plum mb-1">Date</label>
+              <input type="text" name="date" required placeholder="Nov 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Conference / Workshop / Event Name</label>
+            <input type="text" name="eventName" required placeholder="ASI Annual Meeting" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Location</label>
+            <input type="text" name="location" required placeholder="IIT Kanpur / Bengaluru" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Talk / Poster / Update Title</label>
+            <input type="text" name="title" required placeholder="Multiwavelength Analysis of X-Class Solar Flares" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Tags (comma-separated)</label>
+            <input type="text" name="tags" placeholder="Solar Flares, FPGA, Multiwavelength" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Abstract / Details</label>
+            <textarea name="abstract" rows="3" required placeholder="Summary of your presentation, findings, or workshop takeaways..." class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Slides / Paper URL (optional)</label>
+            <input type="url" name="link" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-blush-rose to-blush-pink text-white text-sm font-semibold shadow-rose hover:opacity-95 transition-all">
+            Save PhD Update
+          </button>
+        </form>
+
+        <!-- 2. Add GitHub Project -->
+        <form id="form-project" class="mgr-form space-y-3.5 hidden" onsubmit="handleAddProject(event)">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-blush-plum mb-1">Repo Name</label>
+              <input type="text" name="name" required placeholder="solar-flare-multiwave" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm font-mono focus:outline-none focus:border-blush-rose" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-blush-plum mb-1">Primary Language</label>
+              <input type="text" name="language" required placeholder="Python" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Description</label>
+            <textarea name="description" rows="2" required placeholder="What does this repository do?" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Tech Stack (comma-separated)</label>
+            <input type="text" name="stack" required placeholder="Python, Verilog, SunPy, Vivado" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">GitHub URL</label>
+            <input type="url" name="github" required placeholder="https://github.com/username/repo" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+          </div>
+          <div class="pt-2 border-t border-blush-border/70">
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Custom Project Media (Graph / Image / Video)</label>
+            <select name="mediaType" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm bg-white mb-2.5 focus:outline-none focus:border-blush-rose">
+              <option value="image">Image / Graph (Upload or URL)</option>
+              <option value="video">Video (YouTube / Vimeo / MP4)</option>
+            </select>
+            <input type="file" name="mediaFile" accept="image/*,video/mp4,video/webm" class="w-full text-xs text-blush-muted mb-2 file:mr-3 file:py-1.5 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blush-chip file:text-blush-rose" />
+            <input type="url" name="mediaUrl" placeholder="Or paste Image / YouTube / MP4 URL..." class="w-full px-3.5 py-2 rounded-xl border border-blush-border text-sm mb-2 focus:outline-none focus:border-blush-rose" />
+            <input type="text" name="mediaCaption" placeholder="Media caption (e.g., Flare Lightcurve Plot)" class="w-full px-3.5 py-2 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-blush-rose to-blush-pink text-white text-sm font-semibold shadow-rose hover:opacity-95 transition-all">
+            Add GitHub Project
+          </button>
+        </form>
+
+        <!-- 3. Add Photo -->
+        <form id="form-photo" class="mgr-form space-y-3.5 hidden" onsubmit="handleAddPhoto(event)">
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Upload Image File</label>
+            <input type="file" name="file" accept="image/*" class="w-full text-xs text-blush-muted file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blush-chip file:text-blush-rose hover:file:bg-blush-rose hover:file:text-white" />
+          </div>
+          <div class="text-center text-[11px] font-mono text-blush-muted">— OR PASTE IMAGE URL —</div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Image URL</label>
+            <input type="url" name="url" placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Photo Title</label>
+            <input type="text" name="title" required placeholder="Golden Hour Kingfisher" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Category</label>
+            <select name="category" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm bg-white focus:outline-none focus:border-blush-rose">
+              <option value="Wildlife">Wildlife</option>
+              <option value="Architecture">Architecture</option>
+              <option value="Night Sky & Astro">Night Sky &amp; Astro</option>
+              <option value="Others">Others</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Location / Camera Note</label>
+            <input type="text" name="caption" placeholder="IIT Kanpur · 85mm f/1.8" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-blush-rose to-blush-pink text-white text-sm font-semibold shadow-rose hover:opacity-95 transition-all">
+            Add to Photography Gallery
+          </button>
+        </form>
+
+        <!-- 4. Add Design -->
+        <form id="form-design" class="mgr-form space-y-3.5 hidden" onsubmit="handleAddDesign(event)">
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Upload Artwork (PNG/JPG/SVG)</label>
+            <input type="file" name="file" accept="image/*" class="w-full text-xs text-blush-muted file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blush-chip file:text-blush-rose hover:file:bg-blush-rose hover:file:text-white" />
+          </div>
+          <div class="text-center text-[11px] font-mono text-blush-muted">— OR PASTE IMAGE URL —</div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Artwork Image URL</label>
+            <input type="url" name="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Title</label>
+            <input type="text" name="title" required placeholder="NUMOS Symposium Poster" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Tool / Category Tag</label>
+            <input type="text" name="badge" required placeholder="Illustrator · Vector Art" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Description</label>
+            <textarea name="description" rows="2" placeholder="Concept and design notes..." class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-blush-rose to-blush-pink text-white text-sm font-semibold shadow-rose hover:opacity-95 transition-all">
+            Add Design Work
+          </button>
+        </form>
+
+        <!-- 5. Add Video -->
+        <form id="form-video" class="mgr-form space-y-3.5 hidden" onsubmit="handleAddVideo(event)">
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Video Title</label>
+            <input type="text" name="title" required placeholder="Campus Golden Hour Reel" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Video URL (YouTube / Vimeo / MP4)</label>
+            <input type="url" name="videoUrl" required placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-blush-plum mb-1">Duration / Format</label>
+              <input type="text" name="format" required placeholder="0:50 · Reel" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-blush-plum mb-1">Software</label>
+              <input type="text" name="tool" required placeholder="DaVinci Resolve" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Description</label>
+            <textarea name="description" rows="2" required placeholder="Color grading, pacing, and motion notes..." class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-blush-rose to-blush-pink text-white text-sm font-semibold shadow-rose hover:opacity-95 transition-all">
+            Add Video
+          </button>
+        </form>
+
+        <!-- 6. Profile Editor -->
+        <form id="form-profile" class="mgr-form space-y-3.5 hidden" onsubmit="handleSaveProfile(event)">
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Full Name</label>
+            <input id="prof-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Front-Page Bio</label>
+            <textarea id="prof-bio" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Email</label>
+            <input id="prof-email" type="email" required class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-blush-plum mb-1">LinkedIn URL</label>
+              <input id="prof-linkedin" type="url" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-blush-plum mb-1">GitHub URL</label>
+              <input id="prof-github" type="url" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Google Scholar URL</label>
+            <input id="prof-scholar" type="url" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-blush-rose to-blush-pink text-white text-sm font-semibold shadow-rose hover:opacity-95 transition-all">
+            Save Profile Details
+          </button>
+        </form>
+
+        <!-- 7. Backup / Hosting -->
+        <div id="form-backup" class="mgr-form space-y-4 hidden">
+          <div class="rounded-2xl bg-blush-bg border border-blush-border p-4 text-xs text-blush-muted leading-relaxed">
+            <p class="font-semibold text-blush-plum mb-1">Saving &amp; Publishing Your Site:</p>
+            All edits are automatically saved in your browser. Export your JSON backup anytime to transfer your portfolio or publish on <strong>GitHub Pages</strong> / <strong>Netlify</strong>.
+          </div>
+
+          <button onclick="exportPortfolioJSON()" class="w-full py-3 rounded-full bg-blush-plum text-white text-xs font-semibold hover:bg-blush-rose transition-colors">
+            Export Portfolio JSON
+          </button>
+
+          <label class="block w-full text-center py-3 rounded-full bg-blush-chip text-blush-rose text-xs font-semibold cursor-pointer hover:bg-blush-rose hover:text-white transition-colors">
+            Import Portfolio JSON
+            <input type="file" accept=".json,application/json" onchange="importPortfolioJSON(event)" class="hidden" />
+          </label>
+
+          <button onclick="resetPortfolioData()" class="w-full py-3 rounded-full bg-white border border-blush-border text-blush-muted text-xs font-semibold hover:border-red-400 hover:text-red-500 transition-colors">
+            Reset to Sample Data
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-blush-plum text-white text-xs sm:text-sm font-medium shadow-xl border border-blush-pink/40 opacity-0 pointer-events-none transition-all duration-300">
+    Saved!
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. DEFAULT DATA & BUILT-IN ARTISTIC / SCIENTIFIC SVG ASSETS
+    // =========================================================================
+    const STORAGE_KEY = 'numos_solar_portfolio_v4';
+
+    const FALLBACK_SVG_DATA = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none">
+        <rect width="600" height="420" fill="#FFEBF2"/>
+        <circle cx="300" cy="195" r="56" stroke="#D81B60" stroke-width="2" stroke-dasharray="5 5"/>
+        <text x="300" y="290" text-anchor="middle" fill="#6B4C5E" font-family="sans-serif" font-size="14">Visual Preview</text>
+      </svg>`
+    );
+
+    // Sample Scientific Data Plots for GitHub Project Media (replaceable via Upload Graph / Video)
+    const SAMPLE_REPO_PLOTS = {
+      flareLightcurve: `<svg viewBox="0 0 420 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <rect width="420" height="220" fill="#180B13"/>
+        <g stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1">
+          <line x1="48" y1="30" x2="48" y2="180"/><line x1="48" y1="180" x2="395" y2="180"/>
+          <line x1="48" y1="142" x2="395" y2="142"/><line x1="48" y1="105" x2="395" y2="105"/><line x1="48" y1="68" x2="395" y2="68"/>
+        </g>
+        <path d="M50 172 L115 170 L145 148 L172 58 L205 94 L255 135 L325 162 L390 172" fill="none" stroke="#EC4899" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M50 175 L125 173 L156 154 L186 90 L225 118 L280 148 L345 168 L390 174" fill="none" stroke="#F472B6" stroke-width="2" stroke-linecap="round"/>
+        <path d="M50 177 L140 176 L160 118 L168 46 L178 134 L198 168 L390 177" fill="none" stroke="#FBCFE8" stroke-width="1.6" stroke-dasharray="3 2"/>
+        <text x="56" y="22" fill="#FBCFE8" font-family="monospace" font-size="10">MULTIWAVELENGTH FLARE LIGHTCURVE</text>
+        <circle cx="250" cy="18" r="3" fill="#EC4899"/><text x="257" y="21" fill="#F7CADB" font-family="monospace" font-size="8">X-Ray</text>
+        <circle cx="298" cy="18" r="3" fill="#F472B6"/><text x="305" y="21" fill="#F7CADB" font-family="monospace" font-size="8">EUV</text>
+        <circle cx="338" cy="18" r="3" fill="#FBCFE8"/><text x="345" y="21" fill="#F7CADB" font-family="monospace" font-size="8">Radio</text>
+        <text x="220" y="204" text-anchor="middle" fill="#A68296" font-family="monospace" font-size="9">Time (UT) →</text>
+      </svg>`,
+      fpgaSpectrum: `<svg viewBox="0 0 420 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <rect width="420" height="220" fill="#180B13"/>
+        <g stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1">
+          <line x1="48" y1="30" x2="48" y2="180"/><line x1="48" y1="180" x2="395" y2="180"/>
+          <line x1="48" y1="130" x2="395" y2="130"/><line x1="48" y1="80" x2="395" y2="80"/>
+        </g>
+        <path d="M52 162 L75 158 L95 163 L118 152 L135 160 L158 155 L178 148 L195 52 L208 146 L232 154 L255 108 L268 152 L292 158 L315 86 L328 156 L355 160 L388 158" fill="none" stroke="#F472B6" stroke-width="2.2"/>
+        <path d="M52 162 L75 158 L95 163 L118 152 L135 160 L158 155 L178 148 L195 52 L208 146 L232 154 L255 108 L268 152 L292 158 L315 86 L328 156 L355 160 L388 158 L388 180 L52 180 Z" fill="#D81B60" fill-opacity="0.22"/>
+        <text x="56" y="22" fill="#FBCFE8" font-family="monospace" font-size="10">FPGA 1024-CH FFT BACKEND SPECTRUM (dB)</text>
+        <text x="220" y="204" text-anchor="middle" fill="#A68296" font-family="monospace" font-size="9">Frequency Channel (MHz) →</text>
+      </svg>`,
+      dynamicSpectrum: `<svg viewBox="0 0 420 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="dsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#311727"/>
+            <stop offset="50%" stop-color="#D81B60"/>
+            <stop offset="100%" stop-color="#F9A8D4"/>
+          </linearGradient>
+        </defs>
+        <rect width="420" height="220" fill="#180B13"/>
+        <rect x="48" y="34" width="346" height="146" rx="4" fill="#22101B" stroke="#FFFFFF" stroke-opacity="0.12"/>
+        <path d="M90 175 C135 110, 175 70, 235 42" stroke="url(#dsGrad)" stroke-width="14" stroke-linecap="round" opacity="0.88" fill="none"/>
+        <path d="M160 175 C200 125, 240 92, 315 58" stroke="#EC4899" stroke-width="8" stroke-linecap="round" opacity="0.7" fill="none"/>
+        <text x="56" y="22" fill="#FBCFE8" font-family="monospace" font-size="10">DYNAMIC RADIO SPECTRUM · TYPE III BURST</text>
+        <text x="220" y="204" text-anchor="middle" fill="#A68296" font-family="monospace" font-size="9">Observation Time →</text>
+      </svg>`,
+      calibrationPlot: `<svg viewBox="0 0 420 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <rect width="420" height="220" fill="#180B13"/>
+        <g stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1">
+          <line x1="48" y1="30" x2="48" y2="180"/><line x1="48" y1="180" x2="395" y2="180"/>
+        </g>
+        <path d="M52 150 Q140 72 220 75 T388 148" fill="none" stroke="#EC4899" stroke-width="2.4"/>
+        <path d="M52 160 Q140 96 220 98 T388 158" fill="none" stroke="#F9A8D4" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <text x="56" y="22" fill="#FBCFE8" font-family="monospace" font-size="10">RECEIVER BANDPASS CALIBRATION CURVE</text>
+        <text x="220" y="204" text-anchor="middle" fill="#A68296" font-family="monospace" font-size="9">Bandpass Frequency →</text>
+      </svg>`
+    };
+
+    // Built-in Artistic SVG Photography Placeholders (crisp, reliable, zero external breakage)
+    const makePhotoSVG = (bg1, bg2, accent, label, motif) => {
+      const motifs = {
+        wildlife: `<path d="M120 300 Q220 240 310 250 T480 210" stroke="${accent}" stroke-width="3" fill="none" opacity="0.5"/>
+                   <circle cx="340" cy="165" r="36" fill="${accent}" opacity="0.85"/>
+                   <path d="M366 155 L415 148 L372 174 Z" fill="#22101B" opacity="0.75"/>
+                   <circle cx="352" cy="158" r="4" fill="#FFF7FA"/>`,
+        arch: `<rect x="130" y="95" width="90" height="250" rx="4" fill="${accent}" opacity="0.28"/>
+               <rect x="235" y="65" width="110" height="280" rx="4" fill="${accent}" opacity="0.45"/>
+               <rect x="360" y="130" width="85" height="215" rx="4" fill="${accent}" opacity="0.22"/>
+               <line x1="100" y1="345" x2="500" y2="345" stroke="${accent}" stroke-width="2"/>`,
+        astro: `<circle cx="300" cy="175" r="78" fill="${accent}" opacity="0.22"/>
+                <circle cx="300" cy="175" r="44" fill="${accent}" opacity="0.55"/>
+                <circle cx="150" cy="95" r="3" fill="#FFF7FA"/><circle cx="445" cy="110" r="2.5" fill="#FFF7FA"/>
+                <circle cx="205" cy="285" r="2" fill="#FFF7FA"/><circle cx="410" cy="260" r="3" fill="#FFF7FA"/>`,
+        other: `<circle cx="240" cy="195" r="68" fill="${accent}" opacity="0.28"/>
+                <circle cx="340" cy="185" r="54" fill="${accent}" opacity="0.48"/>`
+      };
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+          <rect width="600" height="420" fill="url(#g)"/>
+          ${motifs[motif] || motifs.other}
+          <text x="300" y="388" text-anchor="middle" fill="#6B4C5E" font-family="monospace" font-size="13" letter-spacing="3">${label}</text>
+        </svg>`
+      );
+    };
+
+    // Custom Inline SVG Vector Designs
+    const SAMPLE_DESIGN_SVGS = {
+      solarFlowerPoster: `<svg viewBox="0 0 480 360" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="sunG" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF5F8"/>
+            <stop offset="45%" stop-color="#F472B6"/>
+            <stop offset="100%" stop-color="#D81B60"/>
+          </radialGradient>
+        </defs>
+        <rect width="480" height="360" fill="#22101B"/>
+        <circle cx="240" cy="168" r="108" stroke="#F472B6" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="4 6" fill="none"/>
+        <path d="M180 168 C160 80, 320 80, 300 168" stroke="#EC4899" stroke-width="2.2" fill="none" opacity="0.9"/>
+        <path d="M180 168 C160 256, 320 256, 300 168" stroke="#F9A8D4" stroke-width="1.8" fill="none" opacity="0.7"/>
+        <circle cx="240" cy="168" r="48" fill="url(#sunG)"/>
+        <text x="240" y="322" text-anchor="middle" fill="#FFEBF2" font-family="monospace" font-size="11" letter-spacing="4">SOLAR FLARE · POSTER</text>
+      </svg>`,
+      iitkEmblem: `<svg viewBox="0 0 480 360" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <rect width="480" height="360" fill="#FFF2F6"/>
+        <polygon points="240,56 356,124 356,236 240,304 124,236 124,124" fill="none" stroke="#D81B60" stroke-width="2"/>
+        <polygon points="240,92 324,142 324,218 240,268 156,218 156,142" fill="#FCE4EC" stroke="#EC4899" stroke-width="1.5"/>
+        <circle cx="240" cy="180" r="22" fill="#D81B60"/>
+        <text x="240" y="336" text-anchor="middle" fill="#6B4C5E" font-family="monospace" font-size="11" letter-spacing="4">GEOMETRIC EMBLEM</text>
+      </svg>`,
+      cosmicRose: `<svg viewBox="0 0 480 360" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <rect width="480" height="360" fill="#FFEBF2"/>
+        <rect x="96" y="40" width="288" height="270" rx="144" fill="#FFFFFF" stroke="#F7CADB" stroke-width="1.5"/>
+        <path d="M240 272 L240 105" stroke="#22101B" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M240 215 C195 200 180 165 192 136 C222 152 235 182 240 215 Z" fill="#D81B60"/>
+        <path d="M240 185 C285 170 300 135 288 106 C258 122 245 152 240 185 Z" fill="#F472B6"/>
+        <circle cx="240" cy="96" r="10" fill="#EC4899"/>
+        <text x="240" y="336" text-anchor="middle" fill="#6B4C5E" font-family="monospace" font-size="11" letter-spacing="4">BOTANICAL VECTOR</text>
+      </svg>`,
+      symposiumPoster: `<svg viewBox="0 0 480 360" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <rect width="480" height="360" fill="#311727"/>
+        <rect x="44" y="36" width="392" height="288" rx="16" fill="#22101B" stroke="#EC4899" stroke-opacity="0.45"/>
+        <path d="M64 210 Q150 110 240 180 T416 140" stroke="#EC4899" stroke-width="2.5" fill="none"/>
+        <path d="M64 235 Q160 155 240 205 T416 175" stroke="#F9A8D4" stroke-width="1.5" fill="none" opacity="0.8"/>
+        <text x="72" y="88" fill="#F472B6" font-family="monospace" font-size="11" letter-spacing="3">NUMOS · SPASE · IITK</text>
+        <text x="72" y="122" fill="#FFFFFF" font-family="serif" font-weight="bold" font-size="24">SOLAR SYMPOSIUM</text>
+        <text x="72" y="294" fill="#F7CADB" font-family="monospace" font-size="10">POSTER DESIGN</text>
+      </svg>`
+    };
+
+    const DEFAULT_DATA = {
+      profile: {
+        name: 'Your Name',
+        bio: 'PhD Research Scholar at the NUMOS Lab, Dept. of SPASE, IIT Kanpur, studying solar flares with multiwavelength data and working on FPGA programming for antenna backend development. Outside research, I enjoy photography, vector illustration, graphic design, and beginner video editing.',
+        email: 'yourname@iitk.ac.in',
+        linkedin: 'https://linkedin.com',
+        github: 'https://github.com',
+        scholar: 'https://scholar.google.com'
+      },
+      conferences: [
+        {
+          id: 'c1',
+          type: 'oral',
+          eventName: 'ASI Annual Meeting',
+          location: 'Bengaluru, India',
+          date: 'Nov 2026',
+          title: 'Multiwavelength Observations of Impulsive Solar Flares with Aditya-L1 & SDO/AIA',
+          tags: ['Solar Flares', 'Multiwavelength Data', 'SDO/AIA'],
+          abstract: 'Presented a combined X-ray, EUV, and radio lightcurve analysis of recent impulsive solar flares to track energy release timing and thermal evolution across multiple solar atmospheric layers.',
+          link: 'https://arxiv.org'
+        },
+        {
+          id: 'c2',
+          type: 'poster',
+          eventName: 'National Space Science Symposium (NSSS)',
+          location: 'Goa, India',
+          date: 'Aug 2026',
+          title: 'FPGA-Based Digital Spectrometer Backend for Solar Radio Antennas',
+          tags: ['FPGA', 'Antenna Backend', 'Digital Signal Processing'],
+          abstract: 'Showcased our real-time FPGA spectrometer prototype designed for high-cadence solar radio observations, covering ADC interfacing, polyphase filter banks, and Ethernet packetization.',
+          link: 'https://github.com'
+        },
+        {
+          id: 'c3',
+          type: 'conference',
+          eventName: 'Workshop on Radio Astronomy Instrumentation & FPGA',
+          location: 'GMRT / NCRA, Pune',
+          date: 'May 2026',
+          title: 'Hands-on Training in Radio Receiver Chains & FPGA Backends',
+          tags: ['Workshop', 'Radio Instrumentation', 'FPGA'],
+          abstract: 'Participated in an intensive 5-day instrumentation workshop focused on antenna calibration, RF front-end characterization, and high-speed digital backend design.',
+          link: ''
+        }
+      ],
+      projects: [
+        {
+          id: 'p1',
+          name: 'solar-flare-multiwave',
+          domain: 'Solar Flares',
+          language: 'Python',
+          langColor: '#EC4899',
+          version: 'v1.4',
+          description: 'Multiwavelength data analysis pipeline combining SDO/AIA EUV maps, GOES/Aditya-L1 X-ray lightcurves, and radio dynamic spectra to study flare energy release.',
+          stack: ['Python', 'SunPy', 'Astropy', 'NumPy'],
+          github: 'https://github.com',
+          cloneUrl: 'git clone https://github.com/yourhandle/solar-flare-multiwave.git',
+          media: {
+            type: 'svg',
+            svgKey: 'flareLightcurve',
+            url: '',
+            caption: 'Sample multiwavelength flare lightcurve — click "+ Upload Graph / Video" to replace with your own plot.'
+          }
+        },
+        {
+          id: 'p2',
+          name: 'fpga-antenna-backend',
+          domain: 'FPGA Backend',
+          language: 'Verilog',
+          langColor: '#D81B60',
+          version: 'v0.9',
+          description: 'FPGA firmware for a real-time 1024-channel digital spectrometer backend supporting solar radio antenna feeds with UDP packet streaming.',
+          stack: ['Verilog', 'Vivado', 'FPGA', 'Python'],
+          github: 'https://github.com',
+          cloneUrl: 'git clone https://github.com/yourhandle/fpga-antenna-backend.git',
+          media: {
+            type: 'svg',
+            svgKey: 'fpgaSpectrum',
+            url: '',
+            caption: '1024-channel FFT power spectrum output from FPGA spectrometer backend.'
+          }
+        },
+        {
+          id: 'p3',
+          name: 'radio-burst-tracker',
+          domain: 'Radio Physics',
+          language: 'Python',
+          langColor: '#F472B6',
+          version: 'v1.1',
+          description: 'Automated detection and drift-rate estimation for Type II and Type III solar radio bursts from ground-based dynamic spectra.',
+          stack: ['Python', 'SciPy', 'Matplotlib'],
+          github: 'https://github.com',
+          cloneUrl: 'git clone https://github.com/yourhandle/radio-burst-tracker.git',
+          media: {
+            type: 'svg',
+            svgKey: 'dynamicSpectrum',
+            url: '',
+            caption: 'Dynamic radio spectrum highlighting a Type III solar radio burst.'
+          }
+        },
+        {
+          id: 'p4',
+          name: 'receiver-bandpass-cal',
+          domain: 'Instrumentation',
+          language: 'Python',
+          langColor: '#BE185D',
+          version: 'v0.6',
+          description: 'Bandpass calibration and RFI flagging utilities for custom antenna receiver chains developed at NUMOS Lab.',
+          stack: ['Python', 'NumPy', 'DSP'],
+          github: 'https://github.com',
+          cloneUrl: 'git clone https://github.com/yourhandle/receiver-bandpass-cal.git',
+          media: {
+            type: 'svg',
+            svgKey: 'calibrationPlot',
+            url: '',
+            caption: 'Receiver bandpass calibration response curve.'
+          }
+        }
+      ],
+      photos: [
+        {
+          id: 'ph1',
+          title: 'Morning Kingfisher',
+          category: 'Wildlife',
+          caption: 'IIT Kanpur Campus Wetlands · 200mm f/4',
+          url: makePhotoSVG('#FFF0F6', '#FFD6E6', '#D81B60', 'WILDLIFE · CAMPUS WETLANDS', 'wildlife')
+        },
+        {
+          id: 'ph2',
+          title: 'Brutalist Concrete Arches',
+          category: 'Architecture',
+          caption: 'IIT Kanpur Academic Area · 35mm f/2.8',
+          url: makePhotoSVG('#FFF5F8', '#FCE4EC', '#AD1457', 'ARCHITECTURE · IIT KANPUR', 'arch')
+        },
+        {
+          id: 'ph3',
+          title: 'Rose-Tinted Twilight Sky',
+          category: 'Night Sky & Astro',
+          caption: 'Observatory Deck · 24mm f/1.8 · 15s',
+          url: makePhotoSVG('#311727', '#5E2447', '#F472B6', 'NIGHT SKY · OBSERVATORY', 'astro')
+        },
+        {
+          id: 'ph4',
+          title: 'Minimalist Courtyard Light',
+          category: 'Architecture',
+          caption: 'Late Afternoon Shadows · 50mm f/1.8',
+          url: makePhotoSVG('#FFEBF2', '#FAD2E1', '#EC4899', 'ARCHITECTURE · SHADOWS', 'arch')
+        },
+        {
+          id: 'ph5',
+          title: 'Peacock in Monsoon Mist',
+          category: 'Wildlife',
+          caption: 'Kanpur Campus Trail · 300mm f/5.6',
+          url: makePhotoSVG('#FFF7FA', '#FBCFE8', '#BE185D', 'WILDLIFE · MONSOON TRAIL', 'wildlife')
+        },
+        {
+          id: 'ph6',
+          title: 'Lab Bench & Warm Coffee',
+          category: 'Others',
+          caption: 'NUMOS Lab Evening · 40mm f/2',
+          url: makePhotoSVG('#FFF0F5', '#F9C5D5', '#D81B60', 'EVERYDAY · LAB LIFE', 'other')
+        }
+      ],
+      designs: [
+        {
+          id: 'd1',
+          title: 'Solar Flare Editorial Poster',
+          badge: 'Illustrator · Vector Art',
+          description: 'Minimalist rose-and-plum scientific poster concept visualizing coronal loops and flare energy release.',
+          svgKey: 'solarFlowerPoster',
+          url: ''
+        },
+        {
+          id: 'd2',
+          title: 'Geometric Hex Emblem',
+          badge: 'Vector · Branding',
+          description: 'Clean geometric badge exploration designed for academic clubs and symposium merchandise.',
+          svgKey: 'iitkEmblem',
+          url: ''
+        },
+        {
+          id: 'd3',
+          title: 'Botanical Rose Study',
+          badge: 'Illustrator · Minimalism',
+          description: 'Soft pink editorial illustration pairing clean botanical curves with modern framing.',
+          svgKey: 'cosmicRose',
+          url: ''
+        },
+        {
+          id: 'd4',
+          title: 'NUMOS Solar Symposium',
+          badge: 'Graphic Design · Poster',
+          description: 'Event poster layout inspired by multiwavelength lightcurves and spectral data.',
+          svgKey: 'symposiumPoster',
+          url: ''
+        }
+      ],
+      videos: [
+        {
+          id: 'v1',
+          title: 'IIT Kanpur Golden Hour Reel',
+          format: '0:45 · Short Reel',
+          tool: 'DaVinci Resolve',
+          description: 'Beginner color-grading and beat-synced B-roll edit capturing campus architecture at sunset.',
+          videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+        },
+        {
+          id: 'v2',
+          title: 'How Solar Flares Look Across Wavelengths',
+          format: '1:20 · Science Explainer',
+          tool: 'Premiere Pro',
+          description: 'Short visual explainer combining EUV solar imagery with clean typography and smooth transitions.',
+          videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+        },
+        {
+          id: 'v3',
+          title: 'Inside the Antenna Backend Lab',
+          format: '0:55 · Lab Vlog',
+          tool: 'After Effects',
+          description: 'Quick behind-the-scenes montage of FPGA testing, oscilloscope traces, and antenna hardware.',
+          videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE
+    // =========================================================================
+    let portfolioData = loadData();
+    let activeResearchTab = 'All';
+    let activePhotoCategory = 'All';
+    let selectedRepoId = portfolioData.projects[0]?.id || null;
+    let editMode = false;
+    let currentLightboxPhotos = [];
+    let currentLightboxIndex = 0;
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        return {
+          profile: { ...DEFAULT_DATA.profile, ...(parsed.profile || {}) },
+          conferences: Array.isArray(parsed.conferences) ? parsed.conferences : structuredClone(DEFAULT_DATA.conferences),
+          projects: Array.isArray(parsed.projects) ? parsed.projects : structuredClone(DEFAULT_DATA.projects),
+          photos: Array.isArray(parsed.photos) ? parsed.photos : structuredClone(DEFAULT_DATA.photos),
+          designs: Array.isArray(parsed.designs) ? parsed.designs : structuredClone(DEFAULT_DATA.designs),
+          videos: Array.isArray(parsed.videos) ? parsed.videos : structuredClone(DEFAULT_DATA.videos)
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioData));
+      } catch (e) {
+        showToast('Storage limit reached — try using smaller image files or URLs.');
+      }
+    }
+
+    // =========================================================================
+    // 3. UTILITIES
+    // =========================================================================
+    function escapeHTML(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getInitials(name = 'YN') {
+      const parts = name.trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return 'YN';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+        toast.classList.remove('opacity-100');
+      }, 2800);
+    }
+
+    function copyText(text, successMsg = 'Copied to clipboard!') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Could not copy automatically.');
+      }
+    }
+
+    function copyEmail() {
+      copyText(portfolioData.profile.email, `Copied ${portfolioData.profile.email}`);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function toggleEditMode() {
+      editMode = !editMode;
+      const btn = document.getElementById('toggle-edit-btn');
+      const label = document.getElementById('edit-mode-label');
+      if (editMode) {
+        btn.classList.add('bg-blush-rose', 'text-white', 'border-blush-rose');
+        btn.classList.remove('bg-white/90', 'text-blush-muted');
+        label.textContent = 'Done';
+        showToast('Edit Mode ON — you can delete items or edit your profile.');
+      } else {
+        btn.classList.remove('bg-blush-rose', 'text-white', 'border-blush-rose');
+        btn.classList.add('bg-white/90', 'text-blush-muted');
+        label.textContent = 'Edit';
+      }
+      renderAll();
+    }
+
+    function deleteItem(collection, id) {
+      portfolioData[collection] = portfolioData[collection].filter(item => item.id !== id);
+      if (collection === 'projects' && selectedRepoId === id) {
+        selectedRepoId = portfolioData.projects[0]?.id || null;
+      }
+      saveData();
+      renderAll();
+      showToast('Item removed.');
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function getVideoEmbed(url = '') {
+      const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (yt) return { type: 'iframe', src: `https://www.youtube.com/embed/${yt[1]}` };
+      const vimeo = url.match(/vimeo\.com\/(\d+)/);
+      if (vimeo) return { type: 'iframe', src: `https://player.vimeo.com/video/${vimeo[1]}` };
+      if (url.match(/\.(mp4|webm|ogg)(\?.*)?$/i) || url.startsWith('data:video/')) {
+        return { type: 'video', src: url };
+      }
+      return { type: 'link', src: url };
+    }
+
+    // =========================================================================
+    // 4. LUMINOUS PINK SOLAR FLOWER CANVAS (HIGH-CONTRAST SOURCE-OVER)
+    // =========================================================================
+    function initSolarFlowerCanvas() {
+      const container = document.getElementById('solarFlowerContainer');
+      const canvas = document.getElementById('solarFlowerCanvas');
+      if (!container || !canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = 480;
+      let height = 480;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const pointer = { x: 0, y: 0, active: false };
+
+      // 16 Layered Flower-like Coronal Loops (8 outer tall magenta-rose + 8 inner coral-pink)
+      const outerLoops = Array.from({ length: 8 }, (_, i) => ({
+        baseAngle: (i / 8) * Math.PI * 2,
+        phase: i * 0.9,
+        speed: 0.75 + (i % 3) * 0.18,
+        heightFactor: 1.95 + (i % 2) * 0.22,
+        spread: 0.34,
+        beadOffset: (i * 0.27) % 1,
+        hasBead: i % 2 === 0
+      }));
+
+      const innerLoops = Array.from({ length: 8 }, (_, i) => ({
+        baseAngle: ((i + 0.5) / 8) * Math.PI * 2,
+        phase: i * 1.15 + 0.6,
+        speed: 0.95 + (i % 2) * 0.2,
+        heightFactor: 1.48 + (i % 3) * 0.12,
+        spread: 0.30,
+        beadOffset: (i * 0.33 + 0.15) % 1,
+        hasBead: i % 2 === 1
+      }));
+
+      // 100 Outward-Streaming Solar Wind Particles
+      const PARTICLE_COLORS = ['#D81B60', '#EC4899', '#F43F5E', '#F472B6', '#BE185D', '#FFF1F5'];
+      const particles = Array.from({ length: 100 }, (_, i) => createParticle(true, i));
+
+      function createParticle(randomProgress = false, idx = 0) {
+        const angle = (Math.random() * Math.PI * 2);
+        return {
+          angle,
+          angularDrift: (Math.random() - 0.5) * 0.22,
+          progress: randomProgress ? Math.random() : 0,
+          speed: 0.0024 + Math.random() * 0.0036,
+          size: 1.4 + Math.random() * 2.6,
+          color: PARTICLE_COLORS[idx % PARTICLE_COLORS.length],
+          twinklePhase: Math.random() * Math.PI * 2
+        };
+      }
+
+      function resizeCanvas() {
+        const rect = container.getBoundingClientRect();
+        width = Math.max(rect.width || container.clientWidth || 480, 320);
+        height = Math.max(rect.height || container.clientHeight || 480, 360);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+      }
+
+      // Pointer & Touch Interactivity
+      function updatePointer(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = clientX - rect.left;
+        pointer.y = clientY - rect.top;
+        pointer.active = true;
+      }
+
+      canvas.addEventListener('mousemove', e => updatePointer(e.clientX, e.clientY));
+      canvas.addEventListener('mouseleave', () => { pointer.active = false; });
+      canvas.addEventListener('touchstart', e => {
+        if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      canvas.addEventListener('touchmove', e => {
+        if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      canvas.addEventListener('touchend', () => { pointer.active = false; });
+
+      // Helper: Draw a single graceful coronal magnetic petal loop
+      function drawPetalLoop(cx, cy, coreR, loop, t, style) {
+        const sway = Math.sin(t * loop.speed + loop.phase) * 0.055;
+        const breathe = 1 + Math.sin(t * (loop.speed * 0.85) + loop.phase) * 0.075;
+        let angle = loop.baseAngle + sway + t * 0.045;
+
+        // Subtle interactive swell when pointer is near this petal's angle
+        let boost = 0;
+        if (pointer.active) {
+          const pAngle = Math.atan2(pointer.y - cy, pointer.x - cx);
+          const dist = Math.hypot(pointer.x - cx, pointer.y - cy);
+          if (dist < coreR * 3.8) {
+            let diff = Math.abs(Math.atan2(Math.sin(pAngle - angle), Math.cos(pAngle - angle)));
+            if (diff < 0.75) {
+              boost = (1 - diff / 0.75) * 0.22;
+            }
+          }
+        }
+
+        const reach = coreR * loop.heightFactor * (breathe + boost);
+        const startA = angle - loop.spread;
+        const endA = angle + loop.spread;
+
+        const x0 = cx + Math.cos(startA) * (coreR * 0.88);
+        const y0 = cy + Math.sin(startA) * (coreR * 0.88);
+        const x3 = cx + Math.cos(endA) * (coreR * 0.88);
+        const y3 = cy + Math.sin(endA) * (coreR * 0.88);
+
+        // Control points flare outward like a petal arch
+        const cpAngle1 = angle - loop.spread * 1.18;
+        const cpAngle2 = angle + loop.spread * 1.18;
+        const x1 = cx + Math.cos(cpAngle1) * reach;
+        const y1 = cy + Math.sin(cpAngle1) * reach;
+        const x2 = cx + Math.cos(cpAngle2) * reach;
+        const y2 = cy + Math.sin(cpAngle2) * reach;
+
+        // Translucent petal fill for unmistakable flower silhouette on blush background
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.bezierCurveTo(x1, y1, x2, y2, x3, y3);
+        ctx.closePath();
+
+        const fillGrad = ctx.createRadialGradient(
+          cx + Math.cos(angle) * (coreR * 0.9),
+          cy + Math.sin(angle) * (coreR * 0.9),
+          coreR * 0.1,
+          cx + Math.cos(angle) * (reach * 0.65),
+          cy + Math.sin(angle) * (reach * 0.65),
+          reach * 0.85
+        );
+        fillGrad.addColorStop(0, style.fillInner);
+        fillGrad.addColorStop(0.65, style.fillMid);
+        fillGrad.addColorStop(1, style.fillOuter);
+        ctx.fillStyle = fillGrad;
+        ctx.fill();
+
+        // Crisp luminous magnetic arch stroke
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.bezierCurveTo(x1, y1, x2, y2, x3, y3);
+        ctx.strokeStyle = boost > 0.05 ? style.strokeBoost : style.stroke;
+        ctx.lineWidth = style.lineWidth + boost * 1.8;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        // Delicate inner highlight arch
+        const innerReach = reach * 0.82;
+        const ix1 = cx + Math.cos(angle - loop.spread * 0.85) * innerReach;
+        const iy1 = cy + Math.sin(angle - loop.spread * 0.85) * innerReach;
+        const ix2 = cx + Math.cos(angle + loop.spread * 0.85) * innerReach;
+        const iy2 = cy + Math.sin(angle + loop.spread * 0.85) * innerReach;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.bezierCurveTo(ix1, iy1, ix2, iy2, x3, y3);
+        ctx.strokeStyle = style.innerStroke;
+        ctx.lineWidth = style.lineWidth * 0.55;
+        ctx.stroke();
+
+        // Traveling glowing plasma bead along selected loops
+        if (loop.hasBead) {
+          const u = (t * 0.24 + loop.beadOffset) % 1;
+          const inv = 1 - u;
+          const bx = inv * inv * inv * x0 + 3 * inv * inv * u * x1 + 3 * inv * u * u * x2 + u * u * u * x3;
+          const by = inv * inv * inv * y0 + 3 * inv * inv * u * y1 + 3 * inv * u * u * y2 + u * u * u * y3;
+
+          ctx.beginPath();
+          ctx.arc(bx, by, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFF5F8';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(bx, by, 6.2, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(216, 27, 96, 0.32)';
+          ctx.fill();
+        }
+      }
+
+      function drawFrame(now) {
+        const t = now * 0.001;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.globalCompositeOperation = 'source-over'; // CRITICAL: normal alpha blending on light background
+        ctx.clearRect(0, 0, width, height);
+
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+        const minDim = Math.min(width, height);
+        const coreR = Math.max(46, Math.min(72, minDim * 0.145));
+
+        // 1. Soft Radiant Outer Aura
+        const auraR = coreR * 3.15;
+        const aura = ctx.createRadialGradient(cx, cy, coreR * 0.5, cx, cy, auraR);
+        aura.addColorStop(0, 'rgba(236, 72, 153, 0.24)');
+        aura.addColorStop(0.45, 'rgba(244, 114, 182, 0.11)');
+        aura.addColorStop(1, 'rgba(244, 114, 182, 0)');
+        ctx.beginPath();
+        ctx.arc(cx, cy, auraR, 0, Math.PI * 2);
+        ctx.fillStyle = aura;
+        ctx.fill();
+
+        // 2. Outward-Streaming Solar Wind Particles (behind/around petals)
+        const maxTravel = minDim * 0.47;
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.progress += p.speed;
+          if (p.progress >= 1) {
+            particles[i] = createParticle(false, i);
+            continue;
+          }
+
+          const dist = coreR * 0.95 + p.progress * (maxTravel - coreR * 0.95);
+          const curvedAngle = p.angle + p.angularDrift * p.progress + t * 0.03;
+          let px = cx + Math.cos(curvedAngle) * dist;
+          let py = cy + Math.sin(curvedAngle) * dist;
+
+          // Subtle pointer ripple
+          if (pointer.active) {
+            const dx = px - pointer.x;
+            const dy = py - pointer.y;
+            const d = Math.hypot(dx, dy);
+            if (d < 90 && d > 1) {
+              const push = (1 - d / 90) * 14;
+              px += (dx / d) * push;
+              py += (dy / d) * push;
+            }
+          }
+
+          const fadeIn = Math.min(1, p.progress * 5);
+          const fadeOut = 1 - p.progress;
+          const twinkle = 0.72 + 0.28 * Math.sin(t * 4.5 + p.twinklePhase);
+          const alpha = fadeIn * fadeOut * twinkle * 0.9;
+
+          ctx.globalAlpha = alpha;
+          ctx.beginPath();
+          ctx.arc(px, py, p.size * (0.65 + 0.45 * fadeOut), 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // 3. Outer Tall Flower-like Coronal Loops (Magenta-Rose)
+        const outerStyle = {
+          fillInner: 'rgba(219, 39, 119, 0.26)',
+          fillMid: 'rgba(236, 72, 153, 0.14)',
+          fillOuter: 'rgba(244, 114, 182, 0.04)',
+          stroke: 'rgba(219, 39, 119, 0.78)',
+          strokeBoost: 'rgba(190, 24, 93, 0.96)',
+          innerStroke: 'rgba(255, 241, 246, 0.65)',
+          lineWidth: 2.1
+        };
+        for (const loop of outerLoops) {
+          drawPetalLoop(cx, cy, coreR, loop, t, outerStyle);
+        }
+
+        // 4. Inner Tighter Coronal Loops (Bright Coral-Pink)
+        const innerStyle = {
+          fillInner: 'rgba(244, 63, 94, 0.30)',
+          fillMid: 'rgba(244, 114, 182, 0.18)',
+          fillOuter: 'rgba(253, 164, 175, 0.05)',
+          stroke: 'rgba(244, 63, 94, 0.82)',
+          strokeBoost: 'rgba(216, 27, 96, 0.98)',
+          innerStroke: 'rgba(255, 245, 248, 0.78)',
+          lineWidth: 1.8
+        };
+        for (const loop of innerLoops) {
+          drawPetalLoop(cx, cy, coreR, loop, t, innerStyle);
+        }
+
+        // 5. Luminous 3D Spherical Pink Sun Core
+        // Outer rim glow
+        const rimGlow = ctx.createRadialGradient(cx, cy, coreR * 0.75, cx, cy, coreR * 1.28);
+        rimGlow.addColorStop(0, 'rgba(236, 72, 153, 0.48)');
+        rimGlow.addColorStop(1, 'rgba(236, 72, 153, 0)');
+        ctx.beginPath();
+        ctx.arc(cx, cy, coreR * 1.28, 0, Math.PI * 2);
+        ctx.fillStyle = rimGlow;
+        ctx.fill();
+
+        // 3D Sphere gradient with offset specular highlight
+        const specX = cx - coreR * 0.28;
+        const specY = cy - coreR * 0.28;
+        const coreGrad = ctx.createRadialGradient(specX, specY, coreR * 0.06, cx, cy, coreR);
+        coreGrad.addColorStop(0, '#FFF5F8');
+        coreGrad.addColorStop(0.28, '#FDA4AF');
+        coreGrad.addColorStop(0.68, '#EC4899');
+        coreGrad.addColorStop(1, '#BE185D');
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
+        ctx.fillStyle = coreGrad;
+        ctx.fill();
+
+        // Subtle animated surface shimmer rings inside the core
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, coreR - 1, 0, Math.PI * 2);
+        ctx.clip();
+
+        for (let r = 0; r < 2; r++) {
+          const ringR = coreR * (0.45 + ((t * 0.14 + r * 0.5) % 0.55));
+          const ringAlpha = (1 - (ringR / coreR)) * 0.35;
+          ctx.beginPath();
+          ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(255, 245, 248, ${ringAlpha.toFixed(3)})`;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Crisp delicate rim highlight
+        ctx.beginPath();
+        ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 245, 248, 0.55)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        requestAnimationFrame(drawFrame);
+      }
+
+      resizeCanvas();
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => resizeCanvas());
+        ro.observe(container);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      requestAnimationFrame(drawFrame);
+    }
+
+    // =========================================================================
+    // 5. RENDER FUNCTIONS
+    // =========================================================================
+    function renderAll() {
+      renderProfile();
+      renderStats();
+      renderResearchFilters();
+      renderResearchSection();
+      renderGitHubExplorer();
+      renderPhotoFilters();
+      renderPhotos();
+      renderDesigns();
+      renderVideos();
+    }
+
+    function renderProfile() {
+      const p = portfolioData.profile;
+      document.getElementById('nav-monogram').textContent = getInitials(p.name);
+      document.getElementById('nav-name').textContent = p.name;
+      document.getElementById('hero-name-accent').textContent = p.name;
+      document.getElementById('hero-bio').textContent = p.bio;
+      document.getElementById('link-linkedin').href = p.linkedin || 'https://linkedin.com';
+      document.getElementById('link-github').href = p.github || 'https://github.com';
+      document.getElementById('link-scholar').href = p.scholar || 'https://scholar.google.com';
+      document.getElementById('link-email-hero').href = `mailto:${p.email}`;
+      document.getElementById('contact-email-display').textContent = p.email;
+      document.getElementById('footer-name').textContent = p.name;
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+    }
+
+    function renderStats() {
+      document.getElementById('stat-research').textContent = portfolioData.conferences.length;
+      document.getElementById('stat-projects').textContent = portfolioData.projects.length;
+      document.getElementById('stat-photos').textContent = portfolioData.photos.length;
+      document.getElementById('stat-creative').textContent = portfolioData.designs.length + portfolioData.videos.length;
+    }
+
+    // --- PHD UPDATES & TALKS (WITH LINKED CONFERENCES & WORKSHOPS LOGIC) ---
+    function renderResearchFilters() {
+      const tabs = ['All', 'Conferences & Workshops', 'Oral Talks', 'Posters'];
+      document.getElementById('research-filters').innerHTML = tabs.map(t => {
+        const active = activeResearchTab === t;
+        return `<button onclick="setResearchTab('${t}')"
+          class="px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+            active
+              ? 'bg-gradient-to-r from-blush-rose to-blush-pink text-white shadow-rose'
+              : 'bg-white border border-blush-border text-blush-muted hover:border-blush-rose hover:text-blush-rose'
+          }">${t}</button>`;
+      }).join('');
+    }
+
+    function setResearchTab(tab) {
+      activeResearchTab = tab;
+      renderResearchFilters();
+      renderResearchSection();
+    }
+
+    function getTypeMeta(type) {
+      switch (type) {
+        case 'oral': return { label: 'Oral Talk', cls: 'bg-[#FFE3EE] text-[#AD1457]', targetTab: 'Oral Talks' };
+        case 'poster': return { label: 'Poster', cls: 'bg-[#FCE4EC] text-[#D81B60]', targetTab: 'Posters' };
+        default: return { label: 'Conference & Workshop', cls: 'bg-blush-chip text-blush-rose', targetTab: 'Conferences & Workshops' };
+      }
+    }
+
+    function jumpToResearchDetail(targetTab, itemId) {
+      activeResearchTab = targetTab;
+      renderResearchFilters();
+      renderResearchSection();
+      setTimeout(() => {
+        const card = document.getElementById(`research-card-${itemId}`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('card-highlight');
+          setTimeout(() => card.classList.remove('card-highlight'), 2800);
+        }
+        openResearchModal(itemId);
+      }, 120);
+    }
+
+    function renderResearchSection() {
+      const container = document.getElementById('research-content');
+      const allItems = portfolioData.conferences;
+
+      // SPECIAL LINKED VIEW FOR 'Conferences & Workshops'
+      if (activeResearchTab === 'Conferences & Workshops') {
+        if (!allItems.length) {
+          container.innerHTML = `<div class="rounded-3xl bg-white border border-blush-border p-10 text-center text-sm text-blush-muted">No conferences or workshops yet. Click "+ Add PhD Update" to add one.</div>`;
+          return;
+        }
+
+        const directConfs = allItems.filter(i => i.type === 'conference');
+        const linkedTalksAndPosters = allItems.filter(i => i.type === 'oral' || i.type === 'poster');
+
+        let html = '';
+
+        // 1. Linked Oral Talks & Posters (Compact Summary Rows — NO full abstract)
+        if (linkedTalksAndPosters.length) {
+          html += `
+            <div class="mb-6">
+              <p class="text-xs font-semibold text-blush-muted mb-3">Presentations linked from Oral Talks &amp; Posters:</p>
+              <div class="space-y-3">
+                ${linkedTalksAndPosters.map(item => {
+                  const meta = getTypeMeta(item.type);
+                  return `
+                    <div class="rounded-2xl bg-white border border-blush-border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-blush-rose/60 transition-all">
+                      <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${meta.cls}">${meta.label}</span>
+                          <span class="font-mono text-xs text-blush-muted">${escapeHTML(item.date)}</span>
+                          <span class="text-xs text-blush-muted">· ${escapeHTML(item.eventName)}</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-blush-plum">${escapeHTML(item.title)}</h3>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="jumpToResearchDetail('${meta.targetTab}', '${item.id}')"
+                          class="px-4 py-2 rounded-full bg-blush-chip text-blush-rose text-xs font-semibold hover:bg-blush-rose hover:text-white transition-colors">
+                          View details in ${meta.targetTab} →
+                        </button>
+                        ${editMode ? `<button onclick="deleteItem('conferences', '${item.id}')" class="px-2.5 py-1.5 rounded-full bg-red-50 text-red-500 text-xs font-semibold hover:bg-red-100">Delete</button>` : ''}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        // 2. Direct Conferences & Workshops attended
+        if (directConfs.length) {
+          html += `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              ${directConfs.map(item => renderResearchCard(item, false)).join('')}
+            </div>
+          `;
+        }
+
+        container.innerHTML = html;
+        return;
+      }
+
+      // ASYMMETRIC BENTO GRID for 'All', 'Oral Talks', 'Posters'
+      let items = allItems;
+      if (activeResearchTab === 'Oral Talks') items = allItems.filter(i => i.type === 'oral');
+      else if (activeResearchTab === 'Posters') items = allItems.filter(i => i.type === 'poster');
+
+      if (!items.length) {
+        container.innerHTML = `<div class="rounded-3xl bg-white border border-blush-border p-10 text-center text-sm text-blush-muted">No entries in ${activeResearchTab} yet. Click "+ Add PhD Update" to add one.</div>`;
+        return;
+      }
+
+      const [featured, ...rest] = items;
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7">
+            ${renderResearchCard(featured, true)}
+          </div>
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            ${rest.slice(0, 2).map(item => renderResearchCard(item, false)).join('')}
+          </div>
+          ${rest.slice(2).map(item => `<div class="lg:col-span-6">${renderResearchCard(item, false)}</div>`).join('')}
+        </div>
+      `;
+    }
+
+    function renderResearchCard(item, isFeatured) {
+      const meta = getTypeMeta(item.type);
+      const inner = `
+        <div id="research-card-${item.id}" onclick="openResearchModal('${item.id}')"
+          class="cursor-pointer h-full rounded-[22px] bg-white p-6 sm:p-7 flex flex-col justify-between gap-4 hover:shadow-rose transition-all relative">
+          ${editMode ? `<button onclick="event.stopPropagation(); deleteItem('conferences', '${item.id}')" class="absolute top-4 right-4 text-[11px] px-2.5 py-1 rounded-full bg-red-50 text-red-500 font-semibold hover:bg-red-100">Delete</button>` : ''}
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${meta.cls}">${meta.label}</span>
+              <span class="font-mono text-xs text-blush-muted">${escapeHTML(item.date)}</span>
+            </div>
+            <h3 class="font-display ${isFeatured ? 'text-2xl sm:text-3xl' : 'text-xl'} font-bold text-blush-plum leading-snug mb-2">
+              ${escapeHTML(item.title)}
+            </h3>
+            <p class="text-xs font-semibold text-blush-rose mb-3">
+              ${escapeHTML(item.eventName)} · ${escapeHTML(item.location)}
+            </p>
+            <p class="text-sm text-blush-muted leading-relaxed ${isFeatured ? '' : 'line-clamp-3'}">
+              ${escapeHTML(item.abstract)}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-blush-border/60 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              ${(item.tags || []).slice(0, 3).map(t => `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-blush-bg text-blush-muted border border-blush-border/70">${escapeHTML(t)}</span>`).join('')}
+            </div>
+            <span class="text-xs font-semibold text-blush-rose">Read full details →</span>
+          </div>
+        </div>
+      `;
+
+      if (isFeatured) {
+        return `<div class="bento-featured-border rounded-3xl h-full shadow-rose">${inner}</div>`;
+      }
+      return `<div class="rounded-3xl border border-blush-border h-full">${inner}</div>`;
+    }
+
+    function openResearchModal(id) {
+      const item = portfolioData.conferences.find(c => c.id === id);
+      if (!item) return;
+      const meta = getTypeMeta(item.type);
+      document.getElementById('research-modal-body').innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full ${meta.cls}">${meta.label}</span>
+          <span class="font-mono text-xs text-blush-muted">${escapeHTML(item.date)}</span>
+        </div>
+        <h3 class="font-display text-2xl sm:text-3xl font-bold text-blush-plum leading-snug mb-2">${escapeHTML(item.title)}</h3>
+        <p class="text-sm font-semibold text-blush-rose mb-5">${escapeHTML(item.eventName)} · ${escapeHTML(item.location)}</p>
+        <div class="rounded-2xl bg-blush-bg border border-blush-border p-4 sm:p-5 text-sm text-blush-plum/85 leading-relaxed mb-5">
+          ${escapeHTML(item.abstract)}
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5">
+            ${(item.tags || []).map(t => `<span class="text-xs px-3 py-1 rounded-full bg-blush-chip text-blush-rose font-medium">${escapeHTML(t)}</span>`).join('')}
+          </div>
+          ${item.link ? `<a href="${escapeHTML(item.link)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-blush-rose to-blush-pink text-white text-xs font-semibold shadow-rose hover:opacity-95">View Slides / Paper ↗</a>` : ''}
+        </div>
+      `;
+      const modal = document.getElementById('research-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResearchModal() {
+      const modal = document.getElementById('research-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // --- GITHUB & RESEARCH PROJECTS (SIDE-BY-SIDE DARK PLUM SPOTLIGHT) ---
+    function selectRepo(id) {
+      selectedRepoId = id;
+      renderGitHubExplorer();
+    }
+
+    function renderRepoMediaContent(repo) {
+      const m = repo.media || {};
+      if (m.type === 'svg' && m.svgKey && SAMPLE_REPO_PLOTS[m.svgKey]) {
+        return `<div class="rounded-2xl overflow-hidden border border-white/15 bg-[#180B13] aspect-[16/9]">${SAMPLE_REPO_PLOTS[m.svgKey]}</div>`;
+      }
+      if (m.type === 'image' && m.url) {
+        return `<div class="rounded-2xl overflow-hidden border border-white/15 bg-[#180B13] aspect-[16/9] flex items-center justify-center">
+          <img src="${escapeHTML(m.url)}" alt="${escapeHTML(repo.name)}" onerror="this.src='${FALLBACK_SVG_DATA}'" class="w-full h-full object-contain" />
+        </div>`;
+      }
+      if (m.type === 'video' && m.url) {
+        const embed = getVideoEmbed(m.url);
+        if (embed.type === 'iframe') {
+          return `<div class="rounded-2xl overflow-hidden border border-white/15 bg-black aspect-[16/9]">
+            <iframe src="${escapeHTML(embed.src)}" class="w-full h-full" frameborder="0" allowfullscreen></iframe>
+          </div>`;
+        }
+        if (embed.type === 'video') {
+          return `<div class="rounded-2xl overflow-hidden border border-white/15 bg-black aspect-[16/9]">
+            <video src="${escapeHTML(embed.src)}" controls class="w-full h-full object-contain"></video>
+          </div>`;
+        }
+        return `<a href="${escapeHTML(m.url)}" target="_blank" rel="noopener" class="rounded-2xl border border-white/15 bg-black/40 aspect-[16/9] flex flex-col items-center justify-center gap-2 text-pink-200 hover:text-white transition-colors">
+          <span class="text-sm font-semibold">Open Project Video ↗</span>
+        </a>`;
+      }
+      return `<div class="rounded-2xl border border-dashed border-white/20 bg-black/25 aspect-[16/9] flex flex-col items-center justify-center p-4 text-center">
+        <p class="text-xs text-pink-200/75 mb-2">No graph or video attached yet.</p>
+        <button onclick="openRepoMediaModal('${repo.id}')" class="px-3.5 py-1.5 rounded-full bg-blush-rose text-white text-xs font-semibold">+ Upload Graph / Video</button>
+      </div>`;
+    }
+
+    function renderGitHubExplorer() {
+      const spotlight = document.getElementById('repo-spotlight');
+      const strip = document.getElementById('repo-strip');
+      const repos = portfolioData.projects;
+
+      if (!repos.length) {
+        spotlight.innerHTML = `<div class="p-10 text-center text-sm text-pink-200">No GitHub projects yet. Click "+ Add GitHub Project" to add one.</div>`;
+        strip.innerHTML = '';
+        return;
+      }
+
+      const activeRepo = repos.find(r => r.id === selectedRepoId) || repos[0];
+      selectedRepoId = activeRepo.id;
+
+      spotlight.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2">
+          <!-- Left Column: GitHub Details, Link & Clone Bar -->
+          <div class="p-6 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-blush-pink/20 text-blush-petal border border-blush-pink/30">${escapeHTML(activeRepo.domain || 'Research Code')}</span>
+                <span class="font-mono text-xs text-pink-200/75">${escapeHTML(activeRepo.language)} · ${escapeHTML(activeRepo.version || 'v1.0')}</span>
+              </div>
+
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">${escapeHTML(activeRepo.name)}</h3>
+              <p class="text-sm text-pink-100/80 leading-relaxed mb-6">${escapeHTML(activeRepo.description)}</p>
+
+              <div class="flex flex-wrap gap-2 mb-6">
+                ${(activeRepo.stack || []).map(s => `<span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/10 text-pink-100 border border-white/10">${escapeHTML(s)}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex flex-wrap gap-3">
+                <a href="${escapeHTML(activeRepo.github)}" target="_blank" rel="noopener"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-blush-rose to-blush-pink text-white text-xs font-semibold shadow-rose hover:opacity-95 transition-all">
+                  <span>View on GitHub ↗</span>
+                </a>
+              </div>
+              <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-black/35 border border-white/10 font-mono text-xs text-pink-200 overflow-x-auto">
+                <code class="truncate">${escapeHTML(activeRepo.cloneUrl || `git clone ${activeRepo.github}`)}</code>
+                <button onclick="copyText('${escapeHTML(activeRepo.cloneUrl || `git clone ${activeRepo.github}`)}', 'Copied git clone command!')"
+                  class="shrink-0 px-2.5 py-1 rounded-lg bg-blush-pink/25 text-blush-petal hover:bg-blush-pink hover:text-white transition-colors font-sans font-semibold text-[11px]">
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Custom Project Media Showcase (Graphs, Plots, Photos, Videos) -->
+          <div class="bg-blush-plumLight/90 border-t lg:border-t-0 lg:border-l border-white/10 p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold text-pink-100/90">Project Graph / Video</span>
+              <button onclick="openRepoMediaModal('${activeRepo.id}')"
+                class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-blush-rose text-white text-[11px] font-semibold border border-white/15 transition-colors">
+                + Upload Graph / Video
+              </button>
+            </div>
+
+            <div class="my-auto">
+              ${renderRepoMediaContent(activeRepo)}
+            </div>
+
+            <p class="text-[11px] text-pink-200/75 mt-3 leading-snug">
+              ${escapeHTML(activeRepo.media?.caption || 'Upload a plot, hardware photo, or demo video.')}
+            </p>
+          </div>
+        </div>
+      `;
+
+      // Horizontal Interactive Selector Strip
+      strip.innerHTML = repos.map(repo => {
+        const isSelected = repo.id === activeRepo.id;
+        return `
+          <div onclick="selectRepo('${repo.id}')"
+            class="group cursor-pointer rounded-2xl p-4 border transition-all flex flex-col justify-between gap-3 relative ${
+              isSelected
+                ? 'bg-white border-blush-rose shadow-rose'
+                : 'bg-white/85 border-blush-border hover:border-blush-rose/60 hover:bg-white'
+            }">
+            ${editMode ? `<button onclick="event.stopPropagation(); deleteItem('projects', '${repo.id}')" class="absolute top-3 right-3 text-[11px] px-2 py-0.5 rounded-full bg-red-50 text-red-500 font-semibold hover:bg-red-100">Delete</button>` : ''}
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${repo.langColor || '#D81B60'}"></span>
+                <span class="font-mono text-xs font-bold text-blush-plum group-hover:text-blush-rose transition-colors truncate">${escapeHTML(repo.name)}</span>
+              </div>
+              <p class="text-xs text-blush-muted line-clamp-2">${escapeHTML(repo.description)}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-blush-border/50">
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-blush-chip text-blush-rose">${escapeHTML(repo.domain || repo.language)}</span>
+              <a href="${escapeHTML(repo.github)}" target="_blank" rel="noopener" onclick="event.stopPropagation()"
+                class="text-[11px] font-semibold text-blush-muted hover:text-blush-rose transition-colors">
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openRepoMediaModal(repoId) {
+      const repo = portfolioData.projects.find(r => r.id === repoId);
+      if (!repo) return;
+      document.getElementById('rm-repo-id').value = repoId;
+      document.getElementById('repo-media-subtitle').textContent = `Repository: ${repo.name}`;
+      document.getElementById('rm-url').value = repo.media?.url || '';
+      document.getElementById('rm-caption').value = repo.media?.caption || '';
+      document.getElementById('rm-file').value = '';
+      const modal = document.getElementById('repo-media-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRepoMediaModal() {
+      const modal = document.getElementById('repo-media-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function handleUpdateRepoMedia(e) {
+      e.preventDefault();
+      const repoId = document.getElementById('rm-repo-id').value;
+      const type = document.getElementById('rm-type').value;
+      const fileInput = document.getElementById('rm-file');
+      let url = document.getElementById('rm-url').value.trim();
+      const caption = document.getElementById('rm-caption').value.trim();
+
+      if (fileInput.files && fileInput.files[0]) {
+        url = await readFileAsDataURL(fileInput.files[0]);
+      }
+      if (!url) {
+        showToast('Please upload a file or paste a valid URL.');
+        return;
+      }
+
+      const repo = portfolioData.projects.find(r => r.id === repoId);
+      if (repo) {
+        repo.media = { type, url, svgKey: '', caption: caption || 'Custom project media' };
+        saveData();
+        renderGitHubExplorer();
+        closeRepoMediaModal();
+        showToast('Project media updated!');
+      }
+    }
+
+    // --- PHOTOGRAPHY ---
+    function renderPhotoFilters() {
+      const categories = ['All', 'Wildlife', 'Architecture', 'Night Sky & Astro', 'Others'];
+      document.getElementById('photo-filters').innerHTML = categories.map(cat => {
+        const active = activePhotoCategory === cat;
+        return `<button onclick="setPhotoCategory('${cat}')"
+          class="px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+            active
+              ? 'bg-gradient-to-r from-blush-rose to-blush-pink text-white shadow-rose'
+              : 'bg-white border border-blush-border text-blush-muted hover:border-blush-rose hover:text-blush-rose'
+          }">${cat}</button>`;
+      }).join('');
+    }
+
+    function setPhotoCategory(cat) {
+      activePhotoCategory = cat;
+      renderPhotoFilters();
+      renderPhotos();
+    }
+
+    function renderPhotos() {
+      const gallery = document.getElementById('photo-gallery');
+      const items = activePhotoCategory === 'All'
+        ? portfolioData.photos
+        : portfolioData.photos.filter(p => p.category === activePhotoCategory);
+
+      currentLightboxPhotos = items;
+
+      if (!items.length) {
+        gallery.innerHTML = `<div class="rounded-3xl bg-white border border-blush-border p-10 text-center text-sm text-blush-muted">No photos in ${activePhotoCategory} yet.</div>`;
+        return;
+      }
+
+      gallery.innerHTML = items.map((photo, idx) => `
+        <div class="photo-item group relative rounded-3xl overflow-hidden bg-white border border-blush-border shadow-sm hover:shadow-rose transition-all cursor-pointer"
+             onclick="openPhotoLightbox(${idx})">
+          ${editMode ? `<button onclick="event.stopPropagation(); deleteItem('photos', '${photo.id}')" class="absolute top-3 right-3 z-10 text-[11px] px-2.5 py-1 rounded-full bg-white/95 text-red-500 font-semibold shadow hover:bg-red-50">Delete</button>` : ''}
+          <div class="overflow-hidden bg-blush-soft">
+            <img src="${escapeHTML(photo.url)}" alt="${escapeHTML(photo.title)}" onerror="this.src='${FALLBACK_SVG_DATA}'"
+                 class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-4 bg-white">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-blush-rose font-semibold">${escapeHTML(photo.category)}</span>
+            <h3 class="font-display text-lg font-bold text-blush-plum mt-0.5">${escapeHTML(photo.title)}</h3>
+            <p class="text-xs text-blush-muted mt-0.5">${escapeHTML(photo.caption || '')}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openPhotoLightbox(index) {
+      currentLightboxIndex = index;
+      const photo = currentLightboxPhotos[index];
+      if (!photo) return;
+      document.getElementById('lb-prev').classList.remove('hidden');
+      document.getElementById('lb-next').classList.remove('hidden');
+      document.getElementById('lightbox-media').innerHTML = `<img src="${escapeHTML(photo.url)}" alt="${escapeHTML(photo.title)}" onerror="this.src='${FALLBACK_SVG_DATA}'" class="max-h-[68vh] w-auto object-contain" />`;
+      document.getElementById('lightbox-tag').textContent = photo.category;
+      document.getElementById('lightbox-title').textContent = photo.title;
+      document.getElementById('lightbox-desc').textContent = photo.caption || '';
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function navigatePhoto(dir) {
+      if (!currentLightboxPhotos.length) return;
+      currentLightboxIndex = (currentLightboxIndex + dir + currentLightboxPhotos.length) % currentLightboxPhotos.length;
+      openPhotoLightbox(currentLightboxIndex);
+    }
+
+    // --- VECTOR & GRAPHIC DESIGN ---
+    function renderDesigns() {
+      const grid = document.getElementById('design-grid');
+      if (!portfolioData.designs.length) {
+        grid.innerHTML = `<div class="col-span-full rounded-3xl bg-white border border-blush-border p-10 text-center text-sm text-blush-muted">No designs yet. Click "+ Add Design Work" to upload.</div>`;
+        return;
+      }
+
+      grid.innerHTML = portfolioData.designs.map(d => {
+        const preview = d.url
+          ? `<img src="${escapeHTML(d.url)}" alt="${escapeHTML(d.title)}" onerror="this.src='${FALLBACK_SVG_DATA}'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />`
+          : (SAMPLE_DESIGN_SVGS[d.svgKey] || SAMPLE_DESIGN_SVGS.solarFlowerPoster);
+
+        return `
+          <div onclick="openDesignLightbox('${d.id}')"
+               class="group cursor-pointer rounded-3xl bg-white border border-blush-border overflow-hidden hover:shadow-rose transition-all relative flex flex-col">
+            ${editMode ? `<button onclick="event.stopPropagation(); deleteItem('designs', '${d.id}')" class="absolute top-3 right-3 z-10 text-[11px] px-2.5 py-1 rounded-full bg-white/95 text-red-500 font-semibold shadow hover:bg-red-50">Delete</button>` : ''}
+            <div class="aspect-[4/3] overflow-hidden bg-blush-soft">${preview}</div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-blush-chip text-blush-rose font-semibold">${escapeHTML(d.badge)}</span>
+                <h3 class="font-display text-lg font-bold text-blush-plum mt-2">${escapeHTML(d.title)}</h3>
+                <p class="text-xs text-blush-muted mt-1 line-clamp-2">${escapeHTML(d.description || '')}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDesignLightbox(id) {
+      const d = portfolioData.designs.find(x => x.id === id);
+      if (!d) return;
+      document.getElementById('lb-prev').classList.add('hidden');
+      document.getElementById('lb-next').classList.add('hidden');
+      document.getElementById('lightbox-media').innerHTML = d.url
+        ? `<img src="${escapeHTML(d.url)}" alt="${escapeHTML(d.title)}" class="max-h-[68vh] w-auto object-contain" />`
+        : `<div class="w-full max-w-2xl aspect-[4/3]">${SAMPLE_DESIGN_SVGS[d.svgKey] || SAMPLE_DESIGN_SVGS.solarFlowerPoster}</div>`;
+      document.getElementById('lightbox-tag').textContent = d.badge;
+      document.getElementById('lightbox-title').textContent = d.title;
+      document.getElementById('lightbox-desc').textContent = d.description || '';
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // --- VIDEO EDITING ---
+    function renderVideos() {
+      const grid = document.getElementById('video-grid');
+      if (!portfolioData.videos.length) {
+        grid.innerHTML = `<div class="col-span-full rounded-3xl bg-white border border-blush-border p-10 text-center text-sm text-blush-muted">No videos yet. Click "+ Add Video" to showcase your edits.</div>`;
+        return;
+      }
+
+      grid.innerHTML = portfolioData.videos.map(v => `
+        <div onclick="openVideoLightbox('${v.id}')"
+             class="group cursor-pointer rounded-3xl bg-white border border-blush-border overflow-hidden hover:shadow-rose transition-all relative flex flex-col">
+          ${editMode ? `<button onclick="event.stopPropagation(); deleteItem('videos', '${v.id}')" class="absolute top-3 right-3 z-10 text-[11px] px-2.5 py-1 rounded-full bg-white/95 text-red-500 font-semibold shadow hover:bg-red-50">Delete</button>` : ''}
+          <div class="relative aspect-video bg-gradient-to-br from-blush-plum via-[#4A1C3A] to-blush-rose flex items-center justify-center overflow-hidden">
+            <div class="w-14 h-14 rounded-full bg-white/95 text-blush-rose flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <span class="absolute bottom-3 right-3 font-mono text-[10px] px-2.5 py-1 rounded-full bg-black/55 text-white backdrop-blur-xs">${escapeHTML(v.format)}</span>
+          </div>
+          <div class="p-5 flex-1">
+            <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-blush-chip text-blush-rose font-semibold">${escapeHTML(v.tool)}</span>
+            <h3 class="font-display text-lg font-bold text-blush-plum mt-2">${escapeHTML(v.title)}</h3>
+            <p class="text-xs text-blush-muted mt-1 leading-relaxed">${escapeHTML(v.description)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openVideoLightbox(id) {
+      const v = portfolioData.videos.find(x => x.id === id);
+      if (!v) return;
+      document.getElementById('lb-prev').classList.add('hidden');
+      document.getElementById('lb-next').classList.add('hidden');
+      const embed = getVideoEmbed(v.videoUrl);
+      const media = document.getElementById('lightbox-media');
+      if (embed.type === 'iframe') {
+        media.innerHTML = `<div class="w-full aspect-video bg-black"><iframe src="${escapeHTML(embed.src)}" class="w-full h-full" frameborder="0" allowfullscreen></iframe></div>`;
+      } else if (embed.type === 'video') {
+        media.innerHTML = `<video src="${escapeHTML(embed.src)}" controls autoplay class="w-full max-h-[68vh] bg-black"></video>`;
+      } else {
+        media.innerHTML = `<div class="p-12 text-center"><a href="${escapeHTML(v.videoUrl)}" target="_blank" rel="noopener" class="px-6 py-3 rounded-full bg-blush-rose text-white text-sm font-semibold">Watch Video Externally ↗</a></div>`;
+      }
+      document.getElementById('lightbox-tag').textContent = `${v.tool} · ${v.format}`;
+      document.getElementById('lightbox-title').textContent = v.title;
+      document.getElementById('lightbox-desc').textContent = v.description;
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('lightbox-media').innerHTML = '';
+    }
+
+    // =========================================================================
+    // 6. PORTFOLIO MANAGER (ADD / PROFILE / BACKUP)
+    // =========================================================================
+    function openManager(tab = 'conference') {
+      const modal = document.getElementById('manager-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      switchManagerTab(tab);
+    }
+
+    function closeManager() {
+      const modal = document.getElementById('manager-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchManagerTab(tab) {
+      document.querySelectorAll('.mgr-tab').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `mgr-tab px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+          active ? 'bg-blush-rose text-white' : 'bg-white border border-blush-border text-blush-muted hover:text-blush-rose'
+        }`;
+      });
+      document.querySelectorAll('.mgr-form').forEach(f => f.classList.add('hidden'));
+      const target = document.getElementById(`form-${tab}`);
+      if (target) target.classList.remove('hidden');
+
+      if (tab === 'profile') {
+        const p = portfolioData.profile;
+        document.getElementById('prof-name').value = p.name;
+        document.getElementById('prof-bio').value = p.bio;
+        document.getElementById('prof-email').value = p.email;
+        document.getElementById('prof-linkedin').value = p.linkedin;
+        document.getElementById('prof-github').value = p.github;
+        document.getElementById('prof-scholar').value = p.scholar;
+      }
+    }
+
+    function handleAddConference(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      portfolioData.conferences.unshift({
+        id: 'c_' + Date.now(),
+        type: fd.get('type'),
+        date: fd.get('date').trim(),
+        eventName: fd.get('eventName').trim(),
+        location: fd.get('location').trim(),
+        title: fd.get('title').trim(),
+        tags: (fd.get('tags') || '').split(',').map(s => s.trim()).filter(Boolean),
+        abstract: fd.get('abstract').trim(),
+        link: (fd.get('link') || '').trim()
+      });
+      saveData();
+      renderAll();
+      e.target.reset();
+      closeManager();
+      showToast('PhD update added!');
+    }
+
+    async function handleAddProject(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const file = fd.get('mediaFile');
+      let mediaUrl = (fd.get('mediaUrl') || '').trim();
+      if (file && file.size > 0) {
+        mediaUrl = await readFileAsDataURL(file);
+      }
+      const newRepo = {
+        id: 'p_' + Date.now(),
+        name: fd.get('name').trim(),
+        domain: fd.get('language').trim(),
+        language: fd.get('language').trim(),
+        langColor: '#EC4899',
+        version: 'v1.0',
+        description: fd.get('description').trim(),
+        stack: (fd.get('stack') || '').split(',').map(s => s.trim()).filter(Boolean),
+        github: fd.get('github').trim(),
+        cloneUrl: `git clone ${fd.get('github').trim()}`,
+        media: {
+          type: mediaUrl ? fd.get('mediaType') : 'svg',
+          svgKey: mediaUrl ? '' : 'flareLightcurve',
+          url: mediaUrl,
+          caption: (fd.get('mediaCaption') || '').trim() || 'Project visual preview'
+        }
+      };
+      portfolioData.projects.unshift(newRepo);
+      selectedRepoId = newRepo.id;
+      saveData();
+      renderAll();
+      e.target.reset();
+      closeManager();
+      showToast('GitHub project added!');
+    }
+
+    async function handleAddPhoto(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const file = fd.get('file');
+      let url = (fd.get('url') || '').trim();
+      if (file && file.size > 0) url = await readFileAsDataURL(file);
+      if (!url) { showToast('Please upload an image or paste a URL.'); return; }
+      portfolioData.photos.unshift({
+        id: 'ph_' + Date.now(),
+        title: fd.get('title').trim(),
+        category: fd.get('category'),
+        caption: (fd.get('caption') || '').trim(),
+        url
+      });
+      saveData();
+      renderAll();
+      e.target.reset();
+      closeManager();
+      showToast('Photo added to gallery!');
+    }
+
+    async function handleAddDesign(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const file = fd.get('file');
+      let url = (fd.get('url') || '').trim();
+      if (file && file.size > 0) url = await readFileAsDataURL(file);
+      if (!url) { showToast('Please upload an artwork or paste a URL.'); return; }
+      portfolioData.designs.unshift({
+        id: 'd_' + Date.now(),
+        title: fd.get('title').trim(),
+        badge: fd.get('badge').trim(),
+        description: (fd.get('description') || '').trim(),
+        svgKey: '',
+        url
+      });
+      saveData();
+      renderAll();
+      e.target.reset();
+      closeManager();
+      showToast('Design work added!');
+    }
+
+    function handleAddVideo(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      portfolioData.videos.unshift({
+        id: 'v_' + Date.now(),
+        title: fd.get('title').trim(),
+        videoUrl: fd.get('videoUrl').trim(),
+        format: fd.get('format').trim(),
+        tool: fd.get('tool').trim(),
+        description: fd.get('description').trim()
+      });
+      saveData();
+      renderAll();
+      e.target.reset();
+      closeManager();
+      showToast('Video added!');
+    }
+
+    function handleSaveProfile(e) {
+      e.preventDefault();
+      portfolioData.profile = {
+        name: document.getElementById('prof-name').value.trim(),
+        bio: document.getElementById('prof-bio').value.trim(),
+        email: document.getElementById('prof-email').value.trim(),
+        linkedin: document.getElementById('prof-linkedin').value.trim(),
+        github: document.getElementById('prof-github').value.trim(),
+        scholar: document.getElementById('prof-scholar').value.trim()
+      };
+      saveData();
+      renderProfile();
+      closeManager();
+      showToast('Profile updated!');
+    }
+
+    function exportPortfolioJSON() {
+      const blob = new Blob([JSON.stringify(portfolioData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'portfolio-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported portfolio-backup.json');
+    }
+
+    function importPortfolioJSON(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          portfolioData = { ...structuredClone(DEFAULT_DATA), ...parsed };
+          selectedRepoId = portfolioData.projects[0]?.id || null;
+          saveData();
+          renderAll();
+          closeManager();
+          showToast('Portfolio restored from JSON!');
+        } catch (err) {
+          showToast('Invalid JSON file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetPortfolioData() {
+      portfolioData = structuredClone(DEFAULT_DATA);
+      selectedRepoId = portfolioData.projects[0]?.id || null;
+      saveData();
+      renderAll();
+      closeManager();
+      showToast('Reset to sample portfolio data.');
+    }
+
+    // Keyboard escape for modals
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeResearchModal();
+        closeRepoMediaModal();
+        closeManager();
+      }
+    });
+
+    // =========================================================================
+    // 7. INITIALIZE ON LOAD
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      initSolarFlowerCanvas();
+    });
+  </script>
+</body>
+</html>
