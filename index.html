@@ -281,26 +281,26 @@
     </div>
   </section>
 
-<!-- ==================== PHD UPDATES & TALKS ==================== -->
-  <section id="research" class="py-20 sm:py-24 border-b border-solar-border/80">
+  <!-- ==================== PHD UPDATES & TALKS ==================== -->
+  <section id="research" class="py-20 sm:py-24 border-b border-blush-border/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-9">
         <div>
-          <h2 class="font-display section-sculpted text-3xl sm:text-5xl font-bold text-solar-plum tracking-tight">PhD Updates &amp; Talks</h2>
-          <p class="text-sm sm:text-base text-solar-muted mt-2 max-w-2xl">
-            Conferences, workshops, oral talks, and poster presentations. Any Oral Talk or Poster added automatically appears in both its own tab and the Conferences &amp; Workshops listing.
+          <h2 class="font-display section-sculpted text-3xl sm:text-5xl font-bold text-blush-plum tracking-tight">PhD Updates &amp; Talks</h2>
+          <p class="text-sm sm:text-base text-blush-muted mt-2 max-w-xl">
+            Conferences, workshops, oral talks, and poster presentations from my PhD research.
           </p>
         </div>
-        <button onclick="openAddPhdModal()"
-          class="self-start md:self-auto inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-full bg-solar-chip text-solar-magenta hover:bg-solar-magenta hover:text-white transition-colors">
+        <button onclick="openManager('conference')"
+          class="self-start md:self-auto inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-full bg-blush-chip text-blush-rose hover:bg-blush-rose hover:text-white transition-colors">
           <span>+ Add PhD Update</span>
         </button>
       </div>
 
-      <!-- Strictly 4 Filter Tabs -->
+      <!-- Filter Tabs: Strictly All, Conferences & Workshops, Oral Talks, Posters -->
       <div id="research-filters" class="flex flex-wrap items-center gap-2 mb-8"></div>
 
-      <!-- Dynamic Cards Grid -->
+      <!-- Dynamic Bento Grid / Linked Compact List -->
       <div id="research-content"></div>
     </div>
   </section>
@@ -536,44 +536,44 @@
         <!-- 1. Add PhD Update -->
         <form id="form-conference" class="mgr-form space-y-3.5 hidden" onsubmit="handleAddConference(event)">
           <div class="rounded-2xl bg-blush-bg border border-blush-border p-3 text-xs text-blush-muted">
-            <strong class="text-blush-plum">Auto-linking:</strong> Any <em>Oral Talk</em> or <em>Poster</em> you add automatically appears as a compact summary inside <strong>Conferences &amp; Workshops</strong>, while its full details stay inside its own tab.
+            <strong class="text-blush-plum">Auto-linking:</strong> Choose <em>Oral Talk</em> or <em>Poster</em> to automatically list it in both its own tab (with full details) and inside <strong>Conferences &amp; Workshops</strong> (as a compact summary).
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Presentation Type</label>
+            <select name="type" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm bg-white focus:outline-none focus:border-blush-rose">
+              <option value="conference">Conference &amp; Workshop (Attended Only)</option>
+              <option value="oral">Conference &amp; Workshop — Oral Talk</option>
+              <option value="poster">Conference &amp; Workshop — Poster</option>
+            </select>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-blush-plum mb-1">Type</label>
-              <select name="type" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm bg-white focus:outline-none focus:border-blush-rose">
-                <option value="conference">Conferences &amp; Workshops</option>
-                <option value="oral">Oral Talks</option>
-                <option value="poster">Posters</option>
-              </select>
+              <label class="block text-xs font-semibold text-blush-plum mb-1">Date *</label>
+              <input type="text" name="date" required placeholder="Nov 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-blush-plum mb-1">Date</label>
-              <input type="text" name="date" required placeholder="Nov 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+              <label class="block text-xs font-semibold text-blush-plum mb-1">Location <span class="font-normal text-blush-muted">(Optional)</span></label>
+              <input type="text" name="location" placeholder="IIT Kanpur / Bengaluru" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
             </div>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-blush-plum mb-1">Conference / Workshop / Event Name</label>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Conference / Workshop / Event Name *</label>
             <input type="text" name="eventName" required placeholder="ASI Annual Meeting" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-blush-plum mb-1">Location</label>
-            <input type="text" name="location" required placeholder="IIT Kanpur / Bengaluru" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-blush-plum mb-1">Talk / Poster / Update Title</label>
-            <input type="text" name="title" required placeholder="Multiwavelength Analysis of X-Class Solar Flares" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Talk / Poster Title <span class="font-normal text-blush-muted">(Optional)</span></label>
+            <input type="text" name="title" placeholder="Leave blank if attended only" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-blush-plum mb-1">Tags (comma-separated)</label>
             <input type="text" name="tags" placeholder="Solar Flares, FPGA, Multiwavelength" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-blush-plum mb-1">Abstract / Details</label>
-            <textarea name="abstract" rows="3" required placeholder="Summary of your presentation, findings, or workshop takeaways..." class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose"></textarea>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Abstract / Details <span class="font-normal text-blush-muted">(Optional)</span></label>
+            <textarea name="abstract" rows="3" placeholder="Optional abstract or key takeaways..." class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose"></textarea>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-blush-plum mb-1">Slides / Paper URL (optional)</label>
+            <label class="block text-xs font-semibold text-blush-plum mb-1">Slides / Paper URL <span class="font-normal text-blush-muted">(Optional)</span></label>
             <input type="url" name="link" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-blush-border text-sm focus:outline-none focus:border-blush-rose" />
           </div>
           <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-blush-rose to-blush-pink text-white text-sm font-semibold shadow-rose hover:opacity-95 transition-all">
@@ -1646,6 +1646,12 @@
     }
 
     // --- PHD UPDATES & TALKS (WITH LINKED CONFERENCES & WORKSHOPS LOGIC) ---
+    function cleanOptionalText(val = '') {
+      const t = String(val || '').trim();
+      if (!t || t === '.' || t.toUpperCase() === 'NA' || t.toUpperCase() === 'N/A') return '';
+      return t;
+    }
+
     function renderResearchFilters() {
       const tabs = ['All', 'Conferences & Workshops', 'Oral Talks', 'Posters'];
       document.getElementById('research-filters').innerHTML = tabs.map(t => {
@@ -1712,15 +1718,19 @@
               <div class="space-y-3">
                 ${linkedTalksAndPosters.map(item => {
                   const meta = getTypeMeta(item.type);
+                  const titleText = cleanOptionalText(item.title);
+                  const eventLine = [item.eventName, item.location].filter(Boolean).join(' · ');
+                  const heading = titleText || item.eventName;
+                  const subline = titleText ? eventLine : (item.location || '');
                   return `
                     <div class="rounded-2xl bg-white border border-blush-border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-blush-rose/60 transition-all">
                       <div class="space-y-1">
                         <div class="flex flex-wrap items-center gap-2">
                           <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${meta.cls}">${meta.label}</span>
-                          <span class="font-mono text-xs text-blush-muted">${escapeHTML(item.date)}</span>
-                          <span class="text-xs text-blush-muted">· ${escapeHTML(item.eventName)}</span>
+                          ${item.date ? `<span class="font-mono text-xs text-blush-muted">${escapeHTML(item.date)}</span>` : ''}
+                          ${subline ? `<span class="text-xs text-blush-muted">· ${escapeHTML(subline)}</span>` : ''}
                         </div>
-                        <h3 class="font-display text-lg font-bold text-blush-plum">${escapeHTML(item.title)}</h3>
+                        <h3 class="font-display text-lg font-bold text-blush-plum">${escapeHTML(heading)}</h3>
                       </div>
                       <div class="flex items-center gap-2 shrink-0">
                         <button onclick="jumpToResearchDetail('${meta.targetTab}', '${item.id}')"
@@ -1776,32 +1786,38 @@
 
     function renderResearchCard(item, isFeatured) {
       const meta = getTypeMeta(item.type);
+      const titleText = cleanOptionalText(item.title);
+      const abstractText = cleanOptionalText(item.abstract);
+      const eventLine = [item.eventName, item.location].filter(Boolean).join(' · ');
+      const heading = titleText || item.eventName;
+      const subline = titleText ? eventLine : (item.location || '');
+      const hasDetails = Boolean(abstractText || item.link);
+      const hasTags = Array.isArray(item.tags) && item.tags.length > 0;
+
       const inner = `
-        <div id="research-card-${item.id}" onclick="openResearchModal('${item.id}')"
-          class="cursor-pointer h-full rounded-[22px] bg-white p-6 sm:p-7 flex flex-col justify-between gap-4 hover:shadow-rose transition-all relative">
+        <div id="research-card-${item.id}" ${hasDetails ? `onclick="openResearchModal('${item.id}')"` : ''}
+          class="${hasDetails ? 'cursor-pointer' : ''} h-full rounded-[22px] bg-white p-6 sm:p-7 flex flex-col justify-between gap-4 hover:shadow-rose transition-all relative">
           ${editMode ? `<button onclick="event.stopPropagation(); deleteItem('conferences', '${item.id}')" class="absolute top-4 right-4 text-[11px] px-2.5 py-1 rounded-full bg-red-50 text-red-500 font-semibold hover:bg-red-100">Delete</button>` : ''}
           <div>
             <div class="flex flex-wrap items-center gap-2 mb-3">
               <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${meta.cls}">${meta.label}</span>
-              <span class="font-mono text-xs text-blush-muted">${escapeHTML(item.date)}</span>
+              ${item.date ? `<span class="font-mono text-xs text-blush-muted">${escapeHTML(item.date)}</span>` : ''}
             </div>
             <h3 class="font-display ${isFeatured ? 'text-2xl sm:text-3xl' : 'text-xl'} font-bold text-blush-plum leading-snug mb-2">
-              ${escapeHTML(item.title)}
+              ${escapeHTML(heading)}
             </h3>
-            <p class="text-xs font-semibold text-blush-rose mb-3">
-              ${escapeHTML(item.eventName)} · ${escapeHTML(item.location)}
-            </p>
-            <p class="text-sm text-blush-muted leading-relaxed ${isFeatured ? '' : 'line-clamp-3'}">
-              ${escapeHTML(item.abstract)}
-            </p>
+            ${subline ? `<p class="text-xs font-semibold text-blush-rose ${abstractText ? 'mb-3' : ''}">${escapeHTML(subline)}</p>` : ''}
+            ${abstractText ? `<p class="text-sm text-blush-muted leading-relaxed ${isFeatured ? '' : 'line-clamp-3'}">${escapeHTML(abstractText)}</p>` : ''}
           </div>
 
-          <div class="pt-3 border-t border-blush-border/60 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap gap-1.5">
-              ${(item.tags || []).slice(0, 3).map(t => `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-blush-bg text-blush-muted border border-blush-border/70">${escapeHTML(t)}</span>`).join('')}
+          ${(hasTags || hasDetails) ? `
+            <div class="pt-3 border-t border-blush-border/60 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                ${(item.tags || []).slice(0, 3).map(t => `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-blush-bg text-blush-muted border border-blush-border/70">${escapeHTML(t)}</span>`).join('')}
+              </div>
+              ${hasDetails ? `<span class="text-xs font-semibold text-blush-rose">Read full details →</span>` : ''}
             </div>
-            <span class="text-xs font-semibold text-blush-rose">Read full details →</span>
-          </div>
+          ` : ''}
         </div>
       `;
 
@@ -1815,16 +1831,24 @@
       const item = portfolioData.conferences.find(c => c.id === id);
       if (!item) return;
       const meta = getTypeMeta(item.type);
+      const titleText = cleanOptionalText(item.title);
+      const abstractText = cleanOptionalText(item.abstract);
+      const eventLine = [item.eventName, item.location].filter(Boolean).join(' · ');
+      const heading = titleText || item.eventName;
+      const subline = titleText ? eventLine : (item.location || '');
+
       document.getElementById('research-modal-body').innerHTML = `
         <div class="flex flex-wrap items-center gap-2 mb-3">
           <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full ${meta.cls}">${meta.label}</span>
-          <span class="font-mono text-xs text-blush-muted">${escapeHTML(item.date)}</span>
+          ${item.date ? `<span class="font-mono text-xs text-blush-muted">${escapeHTML(item.date)}</span>` : ''}
         </div>
-        <h3 class="font-display text-2xl sm:text-3xl font-bold text-blush-plum leading-snug mb-2">${escapeHTML(item.title)}</h3>
-        <p class="text-sm font-semibold text-blush-rose mb-5">${escapeHTML(item.eventName)} · ${escapeHTML(item.location)}</p>
-        <div class="rounded-2xl bg-blush-bg border border-blush-border p-4 sm:p-5 text-sm text-blush-plum/85 leading-relaxed mb-5">
-          ${escapeHTML(item.abstract)}
-        </div>
+        <h3 class="font-display text-2xl sm:text-3xl font-bold text-blush-plum leading-snug mb-2">${escapeHTML(heading)}</h3>
+        ${subline ? `<p class="text-sm font-semibold text-blush-rose mb-5">${escapeHTML(subline)}</p>` : ''}
+        ${abstractText ? `
+          <div class="rounded-2xl bg-blush-bg border border-blush-border p-4 sm:p-5 text-sm text-blush-plum/85 leading-relaxed mb-5">
+            ${escapeHTML(abstractText)}
+          </div>
+        ` : ''}
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap gap-1.5">
             ${(item.tags || []).map(t => `<span class="text-xs px-3 py-1 rounded-full bg-blush-chip text-blush-rose font-medium">${escapeHTML(t)}</span>`).join('')}
@@ -2240,22 +2264,36 @@
     function handleAddConference(e) {
       e.preventDefault();
       const fd = new FormData(e.target);
+      const type = fd.get('type') || 'conference';
+      const eventName = (fd.get('eventName') || '').trim();
+      if (!eventName) {
+        showToast('Please enter the Conference or Workshop name.');
+        return;
+      }
+
       portfolioData.conferences.unshift({
         id: 'c_' + Date.now(),
-        type: fd.get('type'),
-        date: fd.get('date').trim(),
-        eventName: fd.get('eventName').trim(),
-        location: fd.get('location').trim(),
-        title: fd.get('title').trim(),
+        type,
+        date: (fd.get('date') || '').trim(),
+        eventName,
+        location: (fd.get('location') || '').trim(),
+        title: (fd.get('title') || '').trim(),
         tags: (fd.get('tags') || '').split(',').map(s => s.trim()).filter(Boolean),
-        abstract: fd.get('abstract').trim(),
+        abstract: (fd.get('abstract') || '').trim(),
         link: (fd.get('link') || '').trim()
       });
       saveData();
       renderAll();
       e.target.reset();
       closeManager();
-      showToast('PhD update added!');
+
+      if (type === 'oral') {
+        showToast('Oral Talk added — listed in Oral Talks & Conferences & Workshops!');
+      } else if (type === 'poster') {
+        showToast('Poster added — listed in Posters & Conferences & Workshops!');
+      } else {
+        showToast('Conference / Workshop added!');
+      }
     }
 
     async function handleAddProject(e) {
